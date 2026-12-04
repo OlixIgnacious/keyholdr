@@ -4,7 +4,7 @@ import KeyholdrKit
 
 /// How one holiday looks: palette, the string along the top, and what drifts past.
 struct HolidayStyle: Sendable {
-    enum Garland: Sendable { case none, lights, bunting }
+    enum Garland: Sendable { case none, lights, bunting, ribbon }
     enum Shape: Sendable { case dot, confetti, petal, kite }
 
     struct Drift: Sendable {
@@ -20,6 +20,8 @@ struct HolidayStyle: Sendable {
     let garland: Garland
     let garlandColors: [Color]
     let drift: Drift
+    /// Colours of the fireworks bursting behind the drift; empty for none.
+    let fireworks: [Color]
 
     static func of(_ holiday: Holiday) -> HolidayStyle { all[holiday]! }
 
@@ -33,16 +35,22 @@ struct HolidayStyle: Sendable {
 
     private static func colors(_ hex: Int...) -> [Color] { hex.map { Color(nsColor: rgb($0)) } }
 
+    /// (light, dark) pairs: fireworks need to be brighter against a night sky.
+    private static func glowing(_ pairs: (Int, Int)...) -> [Color] {
+        pairs.map { KHTheme.dynamicColor(light: rgb($0.0), dark: rgb($0.1)) }
+    }
+
     /// `light` and `dark` are (paper, recessed paper, ink). White must read on `accent`.
     private static func style(
         light: (Int, Int, Int), dark: (Int, Int, Int), accent: Int,
-        symbol: String, garland: Garland, garlandColors: [Color] = [], drift: Drift
+        symbol: String, garland: Garland, garlandColors: [Color] = [], drift: Drift,
+        fireworks: [Color] = []
     ) -> HolidayStyle {
         func pair(_ l: Int, _ d: Int) -> Color { KHTheme.dynamicColor(light: rgb(l), dark: rgb(d)) }
         return HolidayStyle(
             paper: pair(light.0, dark.0), paperSoft: pair(light.1, dark.1), ink: pair(light.2, dark.2),
             accent: Color(nsColor: rgb(accent)), symbol: symbol,
-            garland: garland, garlandColors: garlandColors, drift: drift)
+            garland: garland, garlandColors: garlandColors, drift: drift, fireworks: fireworks)
     }
 
     private static func make(_ holiday: Holiday) -> HolidayStyle {
@@ -60,12 +68,14 @@ struct HolidayStyle: Sendable {
             return style(light: (0xF7F5EF, 0xEDEAE0, 0x141A33), dark: (0x0C1024, 0x151A33, 0xF4EFE0),
                          accent: 0x8A6A12, symbol: "sparkles", garland: .lights,
                          garlandColors: colors(0xE0B23C, 0xC9CDD6),
-                         drift: Drift(shape: .confetti, colors: colors(0xE0B23C, 0xB9BFCC, 0xE36A8D, 0x4FA8D8)))
+                         drift: Drift(shape: .confetti, colors: colors(0xE0B23C, 0xB9BFCC, 0xE36A8D, 0x4FA8D8), count: 14),
+                         fireworks: glowing((0xD99A12, 0xFFD45C), (0xD9457A, 0xFF7BAC), (0x2F8FD0, 0x6CC4FF), (0x8A5CD0, 0xC29BFF)))
         case .diwali:
             return style(light: (0xFDF4E6, 0xF7E9D3, 0x3D1636), dark: (0x1D0B22, 0x2A1230, 0xFBEBCB),
                          accent: 0xA8460F, symbol: "flame", garland: .lights,
                          garlandColors: colors(0xF6A21C, 0xF7D154, 0xE4572E),
-                         drift: Drift(shape: .dot, colors: colors(0xF6A21C, 0xF7C948), rises: true))
+                         drift: Drift(shape: .dot, colors: colors(0xF6A21C, 0xF7C948), count: 14, rises: true),
+                         fireworks: glowing((0xE8870C, 0xFFB03A), (0xD6336C, 0xFF6FA3), (0x1FA37A, 0x55E0B0), (0xC99A06, 0xFFE066)))
         case .holi:
             return style(light: (0xFDF7FA, 0xF6ECF3, 0x2C1B4E), dark: (0x171024, 0x221834, 0xF7ECF8),
                          accent: 0xB4216B, symbol: "paintpalette", garland: .bunting,
@@ -121,12 +131,18 @@ struct HolidayStyle: Sendable {
                          garlandColors: colors(0xF28C28, 0xE23E57, 0x2FA36B, 0x3A7BD5),
                          drift: Drift(shape: .kite, colors: colors(0xF28C28, 0xE23E57, 0x2FA36B, 0x3A7BD5),
                                       count: 12, rises: true))
-        case .republicDay, .indiaIndependenceDay:
-            // Saffron, white and green.
-            return style(light: (0xFBF8F2, 0xF2EEE4, 0x14245A), dark: (0x0B1128, 0x131B38, 0xF5F4EE),
-                         accent: 0x0F7A34, symbol: "flag", garland: .bunting,
-                         garlandColors: colors(0xFF9933, 0xD9DCE3, 0x138808),
-                         drift: Drift(shape: .confetti, colors: colors(0xFF9933, 0x138808)))
+        case .republicDay:
+            // The flag: saffron, white and green, with chakra navy for controls.
+            return style(light: (0xFDFDFB, 0xF4F4F0, 0x0A1A5C), dark: (0x0C1024, 0x141A33, 0xF7F7F2),
+                         accent: 0x1C2C8C, symbol: "flag", garland: .ribbon,
+                         garlandColors: colors(0xFF9933, 0xFFFFFF, 0x138808),
+                         drift: Drift(shape: .confetti, colors: colors(0xFF9933, 0x138808), count: 18))
+        case .indiaIndependenceDay:
+            // The flag: saffron, white and green, with chakra navy for controls.
+            return style(light: (0xFDFDFB, 0xF4F4F0, 0x0A1A5C), dark: (0x0C1024, 0x141A33, 0xF7F7F2),
+                         accent: 0x1C2C8C, symbol: "flag", garland: .ribbon,
+                         garlandColors: colors(0xFF9933, 0xFFFFFF, 0x138808),
+                         drift: Drift(shape: .kite, colors: colors(0xFF9933, 0x138808), count: 10, rises: true))
         case .ganeshChaturthi:
             return style(light: (0xFDF3EC, 0xF7E6DA, 0x4A1C14), dark: (0x1F0D0A, 0x2D1410, 0xFAE6D2),
                          accent: 0xB3321E, symbol: "camera.macro", garland: .lights,

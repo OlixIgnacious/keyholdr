@@ -37,7 +37,7 @@ enum Ansi {
         case .dayOfTheDead: return ((232, 140, 20), (168, 31, 106))
         case .threeKings: return ((150, 118, 214), (91, 58, 158))
         case .sankranti: return ((232, 126, 40), (180, 80, 26))
-        case .republicDay, .indiaIndependenceDay: return ((232, 135, 30), (15, 122, 52))
+        case .republicDay, .indiaIndependenceDay: return ((232, 135, 30), (28, 44, 140))
         case .ganeshChaturthi: return ((226, 120, 40), (179, 50, 30))
         case .dussehra: return ((230, 126, 30), (163, 54, 15))
         }

@@ -53,6 +53,7 @@ struct MainView: View {
     var body: some View {
         ZStack {
             KHTheme.paper.ignoresSafeArea()
+            if let holiday = KHTheme.holiday { HolidayBackdrop(holiday: holiday) }
 
             if !hasSeenOnboarding {
                 OnboardingView {
@@ -292,7 +293,13 @@ struct MainView: View {
 
     @ViewBuilder
     private var festiveDrift: some View {
-        if let style = KHTheme.festive { Drifting(drift: style.drift) }
+        if let holiday = KHTheme.holiday {
+            let style = HolidayStyle.of(holiday)
+            ZStack {
+                if !style.fireworks.isEmpty { Fireworks(colors: style.fireworks) }
+                Drifting(drift: style.drift, glyphs: HolidayScene.of(holiday).drifting)
+            }
+        }
     }
 
     private var footerCount: String {

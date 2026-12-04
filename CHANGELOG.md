@@ -8,7 +8,8 @@ All notable changes to Keyholdr are documented here. Format follows
 ### Added
 
 - Holiday themes: colors, a garland and drifting snow, confetti, petals or
-  sparks in the menu bar app, and matching accents in the full-screen terminal
+  sparks in the menu bar app, fireworks for New Year and Diwali, the tricolour
+  and Ashoka Chakra for India's national days, pictures of each holiday's own, and matching accents in the full-screen terminal
   UI and inline picker. Christmas (December) and New Year (31 December to
   2 January) show everywhere. Others follow the Region set in System Settings:
   Sankranti, Republic Day, Holi, India's Independence
