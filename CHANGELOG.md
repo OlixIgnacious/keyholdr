@@ -11,7 +11,7 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ### Changed
 
-- The App Store build draws its holiday themes without emoji pictures.
+- Holiday themes no longer use emoji pictures, in any build.
 
 ## [1.8.0] - 2026-12-04
 

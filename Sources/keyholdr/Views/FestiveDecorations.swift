@@ -50,16 +50,12 @@ struct Garland: View {
 /// is torn down).
 struct Drifting: View {
     let drift: HolidayStyle.Drift
-    /// Emoji drifting along with the shapes.
-    var glyphs: [String] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion)) { timeline in
             Canvas { context, size in
                 let time = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
-                // A handful of emoji; every third piece, so the list stays readable.
-                let pictures = glyphs.map { context.resolve(Text(verbatim: $0).font(.system(size: 14))) }
                 for index in 0..<drift.count {
                     // Cheap, stable pseudo-random numbers in 0..<1 for each piece.
                     let seed = Double(index) + 1
@@ -75,12 +71,6 @@ struct Drifting: View {
 
                     var piece = context
                     piece.translateBy(x: x, y: y)
-                    if !pictures.isEmpty, index.isMultiple(of: 3) {
-                        piece.rotate(by: .radians(sin(time * 0.7 + seed) * 0.35))
-                        piece.opacity = 0.85
-                        piece.draw(pictures[index / 3 % pictures.count], at: .zero)
-                        continue
-                    }
                     let path: Path
                     switch drift.shape {
                     case .dot:

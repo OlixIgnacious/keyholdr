@@ -303,7 +303,7 @@ struct MainView: View {
             let style = HolidayStyle.of(holiday)
             ZStack {
                 if !style.fireworks.isEmpty { Fireworks(colors: style.fireworks) }
-                Drifting(drift: style.drift, glyphs: HolidayScene.of(holiday).drifting)
+                Drifting(drift: style.drift)
             }
         }
     }

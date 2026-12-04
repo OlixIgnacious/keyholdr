@@ -2,79 +2,31 @@ import SwiftUI
 import AppKit
 import KeyholdrKit
 
-/// What makes each holiday recognisable: a faint emblem behind the list, a few
-/// things set along the bottom, and what drifts past.
-struct HolidayScene: Sendable {
-    /// Large and faint in the middle; nil for none, or where the backdrop draws its own.
-    var emblem: String?
-    /// Stood along the bottom, above the footer.
-    var row: [String] = []
-    /// Drifts among the shapes of the style's `drift`.
-    var drifting: [String] = []
-
-    static func of(_ holiday: Holiday) -> HolidayScene {
-        #if MAS_BUILD
-        // App Review rejects Apple's emoji used as artwork, so the App Store
-        // build keeps only the lettering. Colours and drawn shapes carry the rest.
-        switch holiday {
-        case .ganeshChaturthi: HolidayScene(emblem: "ॐ")
-        case .lunarNewYear: HolidayScene(emblem: "福")
-        default: HolidayScene()
-        }
-        #else
-        switch holiday {
-        case .christmas: HolidayScene(emblem: "🎄", row: ["🎁", "🎄", "⛄️", "🦌", "🎅"], drifting: ["❄️"])
-        case .newYear: HolidayScene(emblem: "🥂", row: ["🎉", "🍾", "🕛", "🥂", "🎊"])
-        case .sankranti: HolidayScene(emblem: "🪁", row: ["🌾", "🌾", "☀️", "🌾", "🌾"])
-        case .republicDay: HolidayScene(emblem: nil)
-        case .indiaIndependenceDay: HolidayScene(emblem: nil, row: ["🕊️", "🪁", "🕊️"])
-        case .holi: HolidayScene(emblem: nil, row: ["🎨", "🥁", "💦", "🥁", "🎨"])
-        case .ganeshChaturthi: HolidayScene(emblem: "ॐ", row: ["🌺", "🪔", "🥟", "🪔", "🌺"], drifting: ["🌺"])
-        case .dussehra: HolidayScene(emblem: "🏹", row: ["🔥", "🏹", "🔥", "🏹", "🔥"])
-        case .diwali: HolidayScene(emblem: "🪔", row: ["🪔", "🪔", "🪔", "🪔", "🪔", "🪔", "🪔"])
-        case .lunarNewYear: HolidayScene(emblem: "福", row: ["🏮", "🧧", "🐉", "🧧", "🏮"], drifting: ["🧧"])
-        case .halloween: HolidayScene(emblem: "🎃", row: ["🕸️", "🎃", "👻", "🎃", "🕸️"], drifting: ["🦇"])
-        case .independenceDay: HolidayScene(emblem: "🗽", row: ["🇺🇸", "🎆", "🦅", "🎆", "🇺🇸"], drifting: ["⭐️"])
-        case .thanksgiving: HolidayScene(emblem: "🦃", row: ["🌽", "🎃", "🥧", "🍎", "🌽"], drifting: ["🍁", "🍂"])
-        case .cherryBlossom: HolidayScene(emblem: "🌸", row: ["🌸", "🍡", "🗻", "🍵", "🌸"], drifting: ["🌸"])
-        case .oktoberfest: HolidayScene(emblem: "🥨", row: ["🍺", "🥨", "🎡", "🥨", "🍺"], drifting: ["🥨"])
-        case .bastilleDay: HolidayScene(emblem: "🗼", row: ["🇫🇷", "🥖", "🎆", "🥖", "🇫🇷"])
-        case .dayOfTheDead: HolidayScene(emblem: "💀", row: ["🕯️", "🌼", "💀", "🌼", "🕯️"], drifting: ["🌼"])
-        case .threeKings: HolidayScene(emblem: "🌟", row: ["🐪", "👑", "👑", "👑", "🎁"], drifting: ["✨"])
-        }
-        #endif
-    }
-}
-
-/// Everything holiday-specific that sits behind the content.
+/// Everything holiday-specific that sits behind the content: the tricolour,
+/// Holi's splashes, or a faint piece of lettering. All drawn or typeset — no
+/// emoji, which App Review rejects as artwork.
 struct HolidayBackdrop: View {
     let holiday: Holiday
     @Environment(\.colorScheme) private var colorScheme
 
+    private var lettering: String? {
+        switch holiday {
+        case .ganeshChaturthi: "ॐ"
+        case .lunarNewYear: "福"
+        default: nil
+        }
+    }
+
     var body: some View {
-        let scene = HolidayScene.of(holiday)
         ZStack {
             if holiday == .republicDay || holiday == .indiaIndependenceDay { TricolourBackdrop() }
             if holiday == .holi { ColourSplashes() }
-            if let emblem = scene.emblem {
-                Text(verbatim: emblem)
+            if let lettering {
+                Text(verbatim: lettering)
                     .font(.system(size: 150))
                     .foregroundColor(KHTheme.accent)
-                    // Pictures sink into a dark background, so show more of them there.
+                    // It sinks into a dark background, so show more of it there.
                     .opacity(colorScheme == .dark ? 0.24 : 0.13)
-            }
-            VStack {
-                Spacer()
-                HStack {
-                    ForEach(Array(scene.row.enumerated()), id: \.offset) { _, item in
-                        Text(verbatim: item)
-                            .font(.system(size: 26))
-                            .frame(maxWidth: .infinity)
-                    }
-                }
-                .padding(.horizontal, 16)
-                // Clear of the footer.
-                .padding(.bottom, 44)
             }
         }
         .allowsHitTesting(false)
