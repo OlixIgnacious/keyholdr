@@ -152,10 +152,10 @@ struct AddKeyView: View {
                 Button(action: { saveItem() }) {
                     Text(editingItem == nil ? "Save to vault" : "Save changes")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(KHTheme.paper)
+                        .foregroundColor(KHTheme.onAccent)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 9)
-                        .background(KHTheme.ink.opacity(isSaveDisabled ? 0.3 : 1))
+                        .background(KHTheme.accent.opacity(isSaveDisabled ? 0.3 : 1))
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)

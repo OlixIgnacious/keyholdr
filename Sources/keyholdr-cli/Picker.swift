@@ -80,7 +80,7 @@ enum Picker {
                     // Embedded ANSI in the mark would reset the highlight
                     // partway through, so the selected row is styled as one
                     // plain string with no nested color codes.
-                    out += Ansi.style(line, Ansi.bold, Ansi.dark, Ansi.accentBg) + "\n"
+                    out += Ansi.style(line, Ansi.bold, Ansi.onAccent, Ansi.accentBg) + "\n"
                 } else if multi {
                     let styledMark = marked.contains(key.id) ? Ansi.style("◉ ", Ansi.accent) : Ansi.style("○ ", Ansi.dim)
                     out += "  \(styledMark)\(key.platform) · \(key.label)\(tags)\(age)  \n"

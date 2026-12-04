@@ -5,6 +5,19 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- Holiday themes: colors, a garland and drifting snow, confetti, petals or
+  sparks in the menu bar app, and matching accents in the full-screen terminal
+  UI and inline picker. Christmas (December) and New Year (31 December to
+  2 January) show everywhere. Others follow the Region set in System Settings:
+  Sankranti, Republic Day, Holi, India's Independence
+  Day, Ganesh Chaturthi, Dussehra and Diwali, Lunar New Year, Halloween, Independence Day, Thanksgiving,
+  cherry blossom season, Oktoberfest, Bastille Day, Three Kings and Día de
+  Muertos. Turn them off with the button in the app's footer, or with
+  `KEYHOLDR_THEME=classic` for the terminal. Animation holds still when Reduce
+  Motion is on.
+
 ## [1.7.2] - 2026-11-22
 
 ### Added

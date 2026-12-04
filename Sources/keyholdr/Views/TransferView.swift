@@ -97,10 +97,10 @@ struct TransferView: View {
                 Button(action: { onConfirm(passphrase) }) {
                     Text(isExport ? "Choose location…" : "Import keys")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(KHTheme.paper)
+                        .foregroundColor(KHTheme.onAccent)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 9)
-                        .background(KHTheme.ink.opacity(isConfirmDisabled ? 0.3 : 1))
+                        .background(KHTheme.accent.opacity(isConfirmDisabled ? 0.3 : 1))
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)

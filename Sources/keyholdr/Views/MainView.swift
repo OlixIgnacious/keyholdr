@@ -35,6 +35,8 @@ struct MainView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showingHelp = false
 
+    @AppStorage(HolidayTheme.optOutKey) private var holidayThemeOff = false
+
     @Environment(\.openURL) private var openURL
     private static let websiteURL = URL(string: "https://keyholdr.dev/")!
 
@@ -59,6 +61,7 @@ struct MainView: View {
                         showingAddSheet = true
                     }
                 }
+                .overlay { festiveDrift }
                 .transition(.opacity)
             } else if showingHelp {
                 OnboardingView(
@@ -70,6 +73,7 @@ struct MainView: View {
                     ctaTitle: "Got it",
                     ctaShortcut: nil
                 )
+                .overlay { festiveDrift }
                 .transition(.opacity)
             } else if showingAddSheet {
                 AddKeyView(
@@ -179,6 +183,17 @@ struct MainView: View {
                             .tracking(0.5)
                             .foregroundColor(KHTheme.ink40)
 
+                        // Offered only around a holiday, to switch its theme off and back on.
+                        if let holiday = HolidayTheme.current() {
+                            Button(action: { holidayThemeOff.toggle() }) {
+                                Image(systemName: HolidayStyle.of(holiday).symbol)
+                                    .font(.system(size: 10, weight: .medium))
+                                    .foregroundColor(holidayThemeOff ? KHTheme.ink40 : KHTheme.accent)
+                            }
+                            .buttonStyle(.plain)
+                            .help(holidayThemeOff ? "Turn on the holiday theme" : "Turn off the holiday theme")
+                        }
+
                         Spacer()
 
                         Button(action: {
@@ -245,6 +260,10 @@ struct MainView: View {
                             .frame(height: 1)
                     }
                 }
+                .overlay(alignment: .top) {
+                    if let style = KHTheme.festive { Garland(style: style) }
+                }
+                .overlay { festiveDrift }
                 .transition(.asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .leading)))
             }
 
@@ -255,6 +274,8 @@ struct MainView: View {
                     .transition(.opacity)
             }
         }
+        // Colours are looked up as views are built, so rebuild them on a switch.
+        .id(holidayThemeOff)
         .frame(width: 360, height: 480)
         .onAppear {
             loadKeysData()
@@ -267,6 +288,11 @@ struct MainView: View {
             // The popover closing tears this view down; don't lose a pending autosave.
             notesStore.closeEditor()
         }
+    }
+
+    @ViewBuilder
+    private var festiveDrift: some View {
+        if let style = KHTheme.festive { Drifting(drift: style.drift) }
     }
 
     private var footerCount: String {
@@ -329,9 +355,9 @@ struct MainView: View {
                 }) {
                     Image(systemName: "plus")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(KHTheme.paper)
+                        .foregroundColor(KHTheme.onAccent)
                         .frame(width: 30, height: 30)
-                        .background(KHTheme.ink)
+                        .background(KHTheme.accent)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
@@ -421,10 +447,10 @@ struct MainView: View {
                                     .font(.system(size: 11, weight: .medium, design: .monospaced))
                                     .opacity(0.6)
                             }
-                            .foregroundColor(KHTheme.paper)
+                            .foregroundColor(KHTheme.onAccent)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
-                            .background(KHTheme.ink)
+                            .background(KHTheme.accent)
                             .clipShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -754,8 +780,8 @@ struct TagPill: View {
             .tracking(0.5)
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
-            .foregroundColor(isSelected ? KHTheme.paper : KHTheme.ink60)
-            .background(isSelected ? KHTheme.ink : Color.clear)
+            .foregroundColor(isSelected ? KHTheme.onAccent : KHTheme.ink60)
+            .background(isSelected ? KHTheme.accent : Color.clear)
             .clipShape(Capsule())
             .overlay(
                 Capsule().strokeBorder(isSelected ? Color.clear : KHTheme.ink12, lineWidth: 1)
