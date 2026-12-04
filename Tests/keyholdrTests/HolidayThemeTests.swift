@@ -63,16 +63,18 @@ import Testing
         #expect(holiday("2027-07-04", "FR") == nil)
     }
 
-    @Test func optOutAndEnvironmentOverrides() {
-        func current(_ day: String, optedOut: Bool = false, _ theme: String? = nil) -> Holiday? {
-            HolidayTheme.current(on: date(day), timeZone: utc, region: nil, optedOut: optedOut,
-                                 environment: theme.map { ["KEYHOLDR_THEME": $0] } ?? [:])
+    @Test func savedChoiceAndEnvironmentOverride() {
+        func current(_ day: String, _ preference: String? = nil, env: String? = nil) -> Holiday? {
+            HolidayTheme.current(on: date(day), timeZone: utc, region: nil, preference: preference,
+                                 environment: env.map { ["KEYHOLDR_THEME": $0] } ?? [:])
         }
         #expect(current("2026-12-10") == .christmas)
-        #expect(current("2026-12-10", optedOut: true) == nil)
-        #expect(current("2026-12-10", "classic") == nil)
-        #expect(current("2026-06-10") == nil)
-        #expect(current("2026-06-10", "lunarNewYear") == .lunarNewYear)
+        #expect(current("2026-12-10", HolidayTheme.automatic) == .christmas)
         #expect(current("2026-12-10", "nonsense") == .christmas)
+        #expect(current("2026-12-10", HolidayTheme.off) == nil)
+        #expect(current("2026-06-10", "diwali") == .diwali)
+        #expect(current("2026-06-10") == nil)
+        #expect(current("2026-12-10", "diwali", env: "classic") == nil)
+        #expect(current("2026-12-10", HolidayTheme.off, env: "lunarNewYear") == .lunarNewYear)
     }
 }

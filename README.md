@@ -94,8 +94,9 @@ clipboard, and the vault locks itself again.
 
 Keyholdr dresses up for Christmas and New Year, and for holidays that match the
 Region set in System Settings, such as Diwali, Lunar New Year or Oktoberfest
-([full list](docs/CLI.md#holiday-themes)). The holiday button in the footer
-turns them off; in the terminal, set `KEYHOLDR_THEME=classic`.
+([full list](docs/CLI.md#holiday-themes)). Under **⋯ → Holiday Theme** you can
+follow the calendar, keep any one theme on, or switch themes off. The terminal
+follows the same choice.
 
 ## Install
 

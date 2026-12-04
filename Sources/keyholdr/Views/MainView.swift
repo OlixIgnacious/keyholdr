@@ -35,7 +35,7 @@ struct MainView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showingHelp = false
 
-    @AppStorage(HolidayTheme.optOutKey) private var holidayThemeOff = false
+    @AppStorage(HolidayTheme.preferenceKey) private var holidayChoice = HolidayTheme.automatic
 
     @Environment(\.openURL) private var openURL
     private static let websiteURL = URL(string: "https://keyholdr.dev/")!
@@ -184,15 +184,16 @@ struct MainView: View {
                             .tracking(0.5)
                             .foregroundColor(KHTheme.ink40)
 
-                        // Offered only around a holiday, to switch its theme off and back on.
-                        if let holiday = HolidayTheme.current() {
-                            Button(action: { holidayThemeOff.toggle() }) {
+                        // A shortcut to switch a showing theme off, and back to the calendar.
+                        if let holiday = KHTheme.holiday ?? calendarHoliday {
+                            let isOff = holidayChoice == HolidayTheme.off
+                            Button(action: { holidayChoice = isOff ? HolidayTheme.automatic : HolidayTheme.off }) {
                                 Image(systemName: HolidayStyle.of(holiday).symbol)
                                     .font(.system(size: 10, weight: .medium))
-                                    .foregroundColor(holidayThemeOff ? KHTheme.ink40 : KHTheme.accent)
+                                    .foregroundColor(isOff ? KHTheme.ink40 : KHTheme.accent)
                             }
                             .buttonStyle(.plain)
-                            .help(holidayThemeOff ? "Turn on the holiday theme" : "Turn off the holiday theme")
+                            .help(isOff ? "Turn on the holiday theme" : "Turn off the holiday theme")
                         }
 
                         Spacer()
@@ -276,7 +277,7 @@ struct MainView: View {
             }
         }
         // Colours are looked up as views are built, so rebuild them on a switch.
-        .id(holidayThemeOff)
+        .id(holidayChoice)
         .frame(width: 360, height: 480)
         .onAppear {
             loadKeysData()
@@ -289,6 +290,11 @@ struct MainView: View {
             // The popover closing tears this view down; don't lose a pending autosave.
             notesStore.closeEditor()
         }
+    }
+
+    /// The holiday the footer switch would bring back, when themes are off.
+    private var calendarHoliday: Holiday? {
+        holidayChoice == HolidayTheme.off ? HolidayTheme.current(preference: nil) : nil
     }
 
     @ViewBuilder
@@ -386,6 +392,16 @@ struct MainView: View {
                     }
                     #endif
                     Divider()
+                    Picker("Holiday Theme", selection: $holidayChoice) {
+                        Text("Follow the Calendar").tag(HolidayTheme.automatic)
+                        Text("Off").tag(HolidayTheme.off)
+                        Divider()
+                        ForEach(Holiday.allCases, id: \.self) { holiday in
+                            Text(holiday.title).tag(holiday.rawValue)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    Divider()
                     Button("Export Vault…") { beginExport() }
                         .disabled(keys.isEmpty)
                     Button("Import Vault…") { beginImport() }
@@ -399,7 +415,7 @@ struct MainView: View {
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .frame(width: 30, height: 30)
-                .help("Export or import the vault")
+                .help("Settings, export and import")
                 #if MAS_BUILD
                 .popover(isPresented: $showingTerminalSetup) {
                     TerminalSetupView()

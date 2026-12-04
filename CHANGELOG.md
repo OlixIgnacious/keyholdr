@@ -15,8 +15,8 @@ All notable changes to Keyholdr are documented here. Format follows
   Sankranti, Republic Day, Holi, India's Independence
   Day, Ganesh Chaturthi, Dussehra and Diwali, Lunar New Year, Halloween, Independence Day, Thanksgiving,
   cherry blossom season, Oktoberfest, Bastille Day, Three Kings and Día de
-  Muertos. Turn them off with the button in the app's footer, or with
-  `KEYHOLDR_THEME=classic` for the terminal. Animation holds still when Reduce
+  Muertos. Choose a theme or switch them off under ⋯ → Holiday
+  Theme, which the terminal follows too; `KEYHOLDR_THEME` overrides it there. Animation holds still when Reduce
   Motion is on.
 
 ## [1.7.2] - 2026-11-22

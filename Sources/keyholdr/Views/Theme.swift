@@ -6,10 +6,8 @@ import KeyholdrKit
 /// in light mode, inverted (coal + bone) in dark mode. Around a holiday the
 /// same tokens take that holiday's colours (see `HolidayStyle`).
 enum KHTheme {
-    /// Read on every colour lookup, so the footer switch applies at once.
-    static var holiday: Holiday? {
-        HolidayTheme.current(optedOut: UserDefaults.standard.bool(forKey: HolidayTheme.optOutKey))
-    }
+    /// Read on every colour lookup, so a change of setting applies at once.
+    static var holiday: Holiday? { HolidayTheme.current() }
     /// The look to draw now, or nil for the usual monochrome.
     static var festive: HolidayStyle? { holiday.map(HolidayStyle.of) }
 

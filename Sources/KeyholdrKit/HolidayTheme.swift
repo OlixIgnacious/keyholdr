@@ -11,21 +11,29 @@ public enum Holiday: String, CaseIterable, Sendable {
 /// show everywhere; the rest follow the Region chosen in System Settings —
 /// never the user's physical location, and nothing leaves the Mac.
 public enum HolidayTheme {
-    /// `UserDefaults` flag set when the user switches holiday themes off in the app.
-    public static let optOutKey = "holidayThemeOff"
+    /// `UserDefaults` key for the choice made in the app: `automatic`, `off`, or a
+    /// `Holiday` raw value to keep that theme on. The app and the sandboxed CLI
+    /// share these defaults.
+    public static let preferenceKey = "holidayTheme"
+    /// Follow the calendar. Also what an unset or unknown value means.
+    public static let automatic = "automatic"
+    public static let off = "off"
 
-    /// The holiday to draw, if any. `KEYHOLDR_THEME=classic` turns themes off;
-    /// `KEYHOLDR_THEME=<holiday>` previews one on any date.
+    /// The holiday to draw, if any. `KEYHOLDR_THEME=classic` (off) or
+    /// `KEYHOLDR_THEME=<holiday>` overrides the saved choice.
     public static func current(
         on date: Date = Date(),
         timeZone: TimeZone = .current,
         region: String? = Locale.current.region?.identifier,
-        optedOut: Bool = false,
+        preference: String? = UserDefaults.standard.string(forKey: preferenceKey),
         environment: [String: String] = ProcessInfo.processInfo.environment
     ) -> Holiday? {
-        let choice = environment["KEYHOLDR_THEME"]?.lowercased()
-        if optedOut || choice == "classic" { return nil }
-        if let forced = Holiday.allCases.first(where: { $0.rawValue.lowercased() == choice }) { return forced }
+        let override = environment["KEYHOLDR_THEME"]?.lowercased()
+        if override == "classic" { return nil }
+        if let forced = Holiday.allCases.first(where: { $0.rawValue.lowercased() == override }) { return forced }
+
+        if preference == off { return nil }
+        if let chosen = preference.flatMap(Holiday.init(rawValue:)) { return chosen }
         return inSeason(on: date, timeZone: timeZone, region: region)
     }
 

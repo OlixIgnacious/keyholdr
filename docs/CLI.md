@@ -248,8 +248,8 @@ location.
 | Mexico | `threeKings`, `dayOfTheDead` |
 
 Set `KEYHOLDR_THEME=classic` to keep the usual colors, or to one of the values
-above to preview it on any date. The switch in the menu bar app does not affect
-the terminal. `NO_COLOR` still turns all color off.
+above to preview it on any date. Without it, the terminal follows the **Holiday
+Theme** choice made in the menu bar app (the signed builds share the setting). `NO_COLOR` still turns all color off.
 
 ## Env var naming
 

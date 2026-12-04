@@ -69,3 +69,29 @@ extension NoteItem {
         return formatter.string(from: updatedAt).uppercased()
     }
 }
+
+extension Holiday {
+    /// Name shown in the Holiday Theme menu.
+    var title: String {
+        switch self {
+        case .christmas: String(localized: "Christmas")
+        case .newYear: String(localized: "New Year")
+        case .diwali: String(localized: "Diwali")
+        case .holi: String(localized: "Holi")
+        case .lunarNewYear: String(localized: "Lunar New Year")
+        case .halloween: String(localized: "Halloween")
+        case .independenceDay: String(localized: "Independence Day (US)")
+        case .thanksgiving: String(localized: "Thanksgiving")
+        case .cherryBlossom: String(localized: "Cherry Blossom")
+        case .oktoberfest: String(localized: "Oktoberfest")
+        case .bastilleDay: String(localized: "Bastille Day")
+        case .dayOfTheDead: String(localized: "Day of the Dead")
+        case .threeKings: String(localized: "Three Kings")
+        case .sankranti: String(localized: "Makar Sankranti")
+        case .republicDay: String(localized: "Republic Day (India)")
+        case .indiaIndependenceDay: String(localized: "Independence Day (India)")
+        case .ganeshChaturthi: String(localized: "Ganesh Chaturthi")
+        case .dussehra: String(localized: "Dussehra")
+        }
+    }
+}
