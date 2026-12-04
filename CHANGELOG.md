@@ -5,19 +5,25 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-04
+
 ### Added
 
-- Holiday themes: colors, a garland and drifting snow, confetti, petals or
-  sparks in the menu bar app, fireworks for New Year and Diwali, the tricolour
-  and Ashoka Chakra for India's national days, pictures of each holiday's own, and matching accents in the full-screen terminal
-  UI and inline picker. Christmas (December) and New Year (31 December to
-  2 January) show everywhere. Others follow the Region set in System Settings:
-  Sankranti, Republic Day, Holi, India's Independence
-  Day, Ganesh Chaturthi, Dussehra and Diwali, Lunar New Year, Halloween, Independence Day, Thanksgiving,
-  cherry blossom season, Oktoberfest, Bastille Day, Three Kings and Día de
-  Muertos. Choose a theme or switch them off under ⋯ → Holiday
-  Theme, which the terminal follows too; `KEYHOLDR_THEME` overrides it there. Animation holds still when Reduce
-  Motion is on.
+- **Holiday themes.** Around a holiday, Keyholdr takes its colors and
+  decorations in the menu bar app, with matching accents in the full-screen
+  terminal UI and inline picker.
+  - Christmas (1–30 December) and New Year (31 December to 2 January) show
+    everywhere.
+  - Others follow the Region set in System Settings, not your location:
+    Sankranti, Republic Day, Holi, Independence Day, Ganesh Chaturthi, Dussehra
+    and Diwali in India; Lunar New Year; Halloween; Independence Day and
+    Thanksgiving in the US; cherry blossom season; Oktoberfest; Bastille Day;
+    Three Kings; and Día de Muertos.
+  - New Year and Diwali have fireworks, and India's national days carry the
+    tricolour and Ashoka Chakra.
+- **A Holiday Theme setting** under ⋯: follow the calendar, keep any one theme
+  on, or switch themes off. The terminal follows the same choice, and
+  `KEYHOLDR_THEME` overrides it there. Animation stops when Reduce Motion is on.
 
 ## [1.7.2] - 2026-11-22
 
@@ -204,7 +210,8 @@ keys.
 - Touch ID / Windows Hello required to copy or reveal any key.
 - macOS: ⌘N to add a key, Escape to dismiss, instant search.
 
-[Unreleased]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/OlixIgnacious/keyholdr/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/OlixIgnacious/keyholdr/compare/v1.6.0...v1.7.0
