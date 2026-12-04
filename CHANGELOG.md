@@ -9,6 +9,10 @@ All notable changes to Keyholdr are documented here. Format follows
 
 - The App Store package installs as `Keyholdr.app`, not `Keyholdr-MAS.app`.
 
+### Changed
+
+- The App Store build draws its holiday themes without emoji pictures.
+
 ## [1.8.0] - 2026-12-04
 
 ### Added

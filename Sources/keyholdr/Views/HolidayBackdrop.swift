@@ -5,7 +5,7 @@ import KeyholdrKit
 /// What makes each holiday recognisable: a faint emblem behind the list, a few
 /// things set along the bottom, and what drifts past.
 struct HolidayScene: Sendable {
-    /// Large and faint in the middle; nil where the backdrop draws its own.
+    /// Large and faint in the middle; nil for none, or where the backdrop draws its own.
     var emblem: String?
     /// Stood along the bottom, above the footer.
     var row: [String] = []
@@ -13,6 +13,15 @@ struct HolidayScene: Sendable {
     var drifting: [String] = []
 
     static func of(_ holiday: Holiday) -> HolidayScene {
+        #if MAS_BUILD
+        // App Review rejects Apple's emoji used as artwork, so the App Store
+        // build keeps only the lettering. Colours and drawn shapes carry the rest.
+        switch holiday {
+        case .ganeshChaturthi: HolidayScene(emblem: "ॐ")
+        case .lunarNewYear: HolidayScene(emblem: "福")
+        default: HolidayScene()
+        }
+        #else
         switch holiday {
         case .christmas: HolidayScene(emblem: "🎄", row: ["🎁", "🎄", "⛄️", "🦌", "🎅"], drifting: ["❄️"])
         case .newYear: HolidayScene(emblem: "🥂", row: ["🎉", "🍾", "🕛", "🥂", "🎊"])
@@ -33,6 +42,7 @@ struct HolidayScene: Sendable {
         case .dayOfTheDead: HolidayScene(emblem: "💀", row: ["🕯️", "🌼", "💀", "🌼", "🕯️"], drifting: ["🌼"])
         case .threeKings: HolidayScene(emblem: "🌟", row: ["🐪", "👑", "👑", "👑", "🎁"], drifting: ["✨"])
         }
+        #endif
     }
 }
 
