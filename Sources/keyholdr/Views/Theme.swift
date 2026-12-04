@@ -1,23 +1,33 @@
 import SwiftUI
 import AppKit
+import KeyholdrKit
 
 /// Monochrome palette matching the Keyholdr website: warm paper + near-black ink
-/// in light mode, inverted (coal + bone) in dark mode.
+/// in light mode, inverted (coal + bone) in dark mode. Around a holiday the
+/// same tokens take that holiday's colours (see `HolidayStyle`).
 enum KHTheme {
+    /// Read on every colour lookup, so a change of setting applies at once.
+    static var holiday: Holiday? { HolidayTheme.current() }
+    /// The look to draw now, or nil for the usual monochrome.
+    static var festive: HolidayStyle? { holiday.map(HolidayStyle.of) }
+
     /// Window / popover background.
-    static let paper = dynamicColor(
+    static var paper: Color { festive?.paper ?? classicPaper }
+    private static let classicPaper = dynamicColor(
         light: NSColor(srgbRed: 244/255, green: 243/255, blue: 239/255, alpha: 1),
         dark: NSColor(srgbRed: 18/255, green: 18/255, blue: 18/255, alpha: 1)
     )
 
     /// Slightly recessed surface (hovered rows, footer).
-    static let paperSoft = dynamicColor(
+    static var paperSoft: Color { festive?.paperSoft ?? classicPaperSoft }
+    private static let classicPaperSoft = dynamicColor(
         light: NSColor(srgbRed: 236/255, green: 235/255, blue: 230/255, alpha: 1),
         dark: NSColor(srgbRed: 26/255, green: 26/255, blue: 26/255, alpha: 1)
     )
 
     /// Primary foreground; flips with appearance so opacity tiers work in both modes.
-    static let ink = dynamicColor(
+    static var ink: Color { festive?.ink ?? classicInk }
+    private static let classicInk = dynamicColor(
         light: NSColor(srgbRed: 18/255, green: 18/255, blue: 18/255, alpha: 1),
         dark: NSColor(srgbRed: 244/255, green: 243/255, blue: 239/255, alpha: 1)
     )
@@ -34,12 +44,16 @@ enum KHTheme {
         dark: NSColor(srgbRed: 1, green: 1, blue: 1, alpha: 0.17)
     )
 
-    static let ink60 = ink.opacity(0.6)
-    static let ink40 = ink.opacity(0.4)
-    static let ink12 = ink.opacity(0.12)
-    static let ink06 = ink.opacity(0.06)
+    static var ink60: Color { ink.opacity(0.6) }
+    static var ink40: Color { ink.opacity(0.4) }
+    static var ink12: Color { ink.opacity(0.12) }
+    static var ink06: Color { ink.opacity(0.06) }
 
-    private static func dynamicColor(light: NSColor, dark: NSColor) -> Color {
+    /// Fill of primary buttons, badges and selected pills, and what sits on it.
+    static var accent: Color { festive?.accent ?? ink }
+    static var onAccent: Color { festive == nil ? paper : .white }
+
+    static func dynamicColor(light: NSColor, dark: NSColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
         })

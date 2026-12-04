@@ -5,6 +5,20 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- Holiday themes: colors, a garland and drifting snow, confetti, petals or
+  sparks in the menu bar app, fireworks for New Year and Diwali, the tricolour
+  and Ashoka Chakra for India's national days, pictures of each holiday's own, and matching accents in the full-screen terminal
+  UI and inline picker. Christmas (December) and New Year (31 December to
+  2 January) show everywhere. Others follow the Region set in System Settings:
+  Sankranti, Republic Day, Holi, India's Independence
+  Day, Ganesh Chaturthi, Dussehra and Diwali, Lunar New Year, Halloween, Independence Day, Thanksgiving,
+  cherry blossom season, Oktoberfest, Bastille Day, Three Kings and Día de
+  Muertos. Choose a theme or switch them off under ⋯ → Holiday
+  Theme, which the terminal follows too; `KEYHOLDR_THEME` overrides it there. Animation holds still when Reduce
+  Motion is on.
+
 ## [1.7.2] - 2026-11-22
 
 ### Added

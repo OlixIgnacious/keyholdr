@@ -227,6 +227,30 @@ outright in non-interactive contexts so scripts can't silently wipe keys.
 
 ---
 
+## Holiday themes
+
+Around a holiday the full-screen UI and the inline picker take its colors.
+Christmas (1–30 December) and New Year (31 December – 2 January) apply
+everywhere; the others follow the Region set in System Settings, not your
+location.
+
+| Region | Holidays (`KEYHOLDR_THEME` value) |
+| --- | --- |
+| Everywhere | `christmas`, `newYear` |
+| India | `sankranti`, `republicDay`, `holi`, `indiaIndependenceDay`, `ganeshChaturthi`, `dussehra`, `diwali` |
+| China, Hong Kong, Macao, Taiwan, Singapore, Malaysia | `lunarNewYear` |
+| United States | `independenceDay`, `thanksgiving`, `halloween` |
+| Canada, United Kingdom, Ireland | `halloween` |
+| Japan | `cherryBlossom` |
+| Germany | `oktoberfest` |
+| France | `bastilleDay` |
+| Spain | `threeKings` |
+| Mexico | `threeKings`, `dayOfTheDead` |
+
+Set `KEYHOLDR_THEME=classic` to keep the usual colors, or to one of the values
+above to preview it on any date. Without it, the terminal follows the **Holiday
+Theme** choice made in the menu bar app (the signed builds share the setting). `NO_COLOR` still turns all color off.
+
 ## Env var naming
 
 `keyholdr run` (multi-select) and `keyholdr env` derive a conventional

@@ -36,9 +36,9 @@ struct NotesListView: View {
                 Button(action: newNote) {
                     Image(systemName: "plus")
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(KHTheme.paper)
+                        .foregroundColor(KHTheme.onAccent)
                         .frame(width: 30, height: 30)
-                        .background(KHTheme.ink)
+                        .background(KHTheme.accent)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
@@ -93,10 +93,10 @@ struct NotesListView: View {
                             .font(.system(size: 11, weight: .medium, design: .monospaced))
                             .opacity(0.6)
                     }
-                    .foregroundColor(KHTheme.paper)
+                    .foregroundColor(KHTheme.onAccent)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .background(KHTheme.ink)
+                    .background(KHTheme.accent)
                     .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)

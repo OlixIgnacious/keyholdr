@@ -34,10 +34,10 @@ struct TerminalSetupView: View {
             Button(action: copy) {
                 Text(copied ? "Copied ✓" : "Copy Command")
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(KHTheme.paper)
+                    .foregroundColor(KHTheme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
-                    .background(KHTheme.ink)
+                    .background(KHTheme.accent)
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             }
             .buttonStyle(.plain)
