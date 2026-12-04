@@ -257,7 +257,7 @@ extension Dashboard {
         if selected {
             // One plain string: nested resets would cut the highlight short.
             let line = "\(marker)\(mark)\(key.initials)  \(platform)\(label) \(agePart) "
-            return sty(Text.pad(line, to: width), Ansi.bold, Ansi.dark, Ansi.accentBg)
+            return sty(Text.pad(line, to: width), Ansi.bold, Ansi.onAccent, Ansi.accentBg)
         }
         let styledMark = marked.contains(key.id) ? sty("◉ ", Ansi.accent) : "  "
         return marker + styledMark + sty(key.initials, Ansi.bold) + "  " + platform
@@ -342,7 +342,7 @@ extension Dashboard {
 
         if selected {
             let line = "\(marker) \(title)\(preview) \(age) "
-            return sty(Text.pad(line, to: width), Ansi.bold, Ansi.dark, Ansi.accentBg)
+            return sty(Text.pad(line, to: width), Ansi.bold, Ansi.onAccent, Ansi.accentBg)
         }
         return marker + " " + sty(title, Ansi.bold) + sty(preview, Ansi.dim) + " " + sty(age, Ansi.dim) + " "
     }

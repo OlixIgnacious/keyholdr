@@ -75,10 +75,10 @@ struct OnboardingView: View {
                                 .opacity(0.6)
                         }
                     }
-                    .foregroundColor(KHTheme.paper)
+                    .foregroundColor(KHTheme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .background(KHTheme.ink)
+                    .background(KHTheme.accent)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)

@@ -66,7 +66,7 @@ func authenticate(reason: String, announce: Bool = false) -> AuthOutcome {
     }
 
     if announce {
-        FileHandle.standardError.write(Data(Ansi.style("● Touch ID", Ansi.accent, Ansi.bold).appending(" — \(reason)\n").utf8))
+        FileHandle.standardError.write(Data(Ansi.style("● Touch ID", Ansi.classicAccent, Ansi.bold).appending(" — \(reason)\n").utf8))
     }
     let box = ResultBox()
     let semaphore = DispatchSemaphore(value: 0)

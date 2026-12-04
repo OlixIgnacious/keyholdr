@@ -90,6 +90,14 @@ clipboard, and the vault locks itself again.
 </table>
 </div>
 
+### Holiday themes
+
+Keyholdr dresses up for Christmas and New Year, and for holidays that match the
+Region set in System Settings, such as Diwali, Lunar New Year or Oktoberfest
+([full list](docs/CLI.md#holiday-themes)). Under **⋯ → Holiday Theme** you can
+follow the calendar, keep any one theme on, or switch themes off. The terminal
+follows the same choice.
+
 ## Install
 
 Keyholdr needs macOS 13 or later. Pick the channel that suits you:
@@ -103,10 +111,9 @@ Keyholdr needs macOS 13 or later. Pick the channel that suits you:
 ### Option A — Mac App Store
 
 [Download Keyholdr](https://apps.apple.com/in/app/keyholdr/id6789253781?mt=12).
-Version 1.7.2 translates the app into German, Japanese, French, Simplified
-Chinese and Spanish. It is out on Homebrew and as a direct download, and comes
-to the App Store once Apple approves it; until then the store has 1.7.1 (see
-the [changelog](CHANGELOG.md)).
+Version 1.8.0 adds [holiday themes](#holiday-themes). It is out on Homebrew and
+as a direct download first, and comes to the App Store once Apple approves it
+(see the [changelog](CHANGELOG.md)).
 
 The App Store sandbox limits the bundled command-line tool. For the terminal,
 use the Homebrew or direct-download build (see
