@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# Builds the Mac App Store submission package: Keyholdr-MAS.app signed with
+# Builds the Mac App Store submission package: Keyholdr.app signed with
 # App Store entitlements + provisioning profile, wrapped in a signed
 # installer .pkg ready for `xcrun altool` / Transporter upload.
 #
@@ -21,7 +21,9 @@ echo "🚀 Building Keyholdr (MAS) in release mode..."
 swift build -c release -Xswiftc -DMAS_BUILD
 
 echo "📁 Creating App Bundle structure..."
-APP_DIR="build/Keyholdr-MAS.app"
+# The package installs the bundle under this file name, so it must be plain
+# Keyholdr.app; its own folder keeps it apart from the direct build.
+APP_DIR="build/mas/Keyholdr.app"
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/Contents/MacOS"
 mkdir -p "$APP_DIR/Contents/Resources"

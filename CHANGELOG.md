@@ -25,6 +25,10 @@ All notable changes to Keyholdr are documented here. Format follows
   on, or switch themes off. The terminal follows the same choice, and
   `KEYHOLDR_THEME` overrides it there. Animation stops when Reduce Motion is on.
 
+### Fixed
+
+- The App Store package installs as `Keyholdr.app`, not `Keyholdr-MAS.app`.
+
 ## [1.7.2] - 2026-11-22
 
 ### Added
