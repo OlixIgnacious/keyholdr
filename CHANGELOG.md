@@ -5,14 +5,6 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ## [Unreleased]
 
-### Fixed
-
-- The App Store package installs as `Keyholdr.app`, not `Keyholdr-MAS.app`.
-
-### Changed
-
-- Holiday themes no longer use emoji pictures, in any build.
-
 ## [1.8.0] - 2026-12-04
 
 ### Added
@@ -32,6 +24,10 @@ All notable changes to Keyholdr are documented here. Format follows
 - **A Holiday Theme setting** under ⋯: follow the calendar, keep any one theme
   on, or switch themes off. The terminal follows the same choice, and
   `KEYHOLDR_THEME` overrides it there. Animation stops when Reduce Motion is on.
+
+### Fixed
+
+- The App Store package installs as `Keyholdr.app`, not `Keyholdr-MAS.app`.
 
 ## [1.7.2] - 2026-11-22
 
