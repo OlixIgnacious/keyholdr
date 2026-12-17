@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT=export; SHOTS=../Keyholdr-appstore-screenshots; mkdir -p "$OUT"
-for n in 1 2 3 4 5; do
+for n in 1 2 3 4 5 6; do
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars \
     --window-size=1440,900 --force-device-scale-factor=2 \
     --virtual-time-budget=6000 \

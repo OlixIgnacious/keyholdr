@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper:#f4f3ef; --paper-soft:#ecebe6; --ink:#121212;
-    --ink60:rgba(18,18,18,.6); --ink40:rgba(18,18,18,.4); --ink12:rgba(18,18,18,.12); --ink06:rgba(18,18,18,.06);
-    --accent:#d2603a; --accent-dark:#ff8f63;
+    --paper:#f5f7fa; --paper-soft:#e9edf3; --ink:#0b0e14;
+    --ink60:rgba(11,14,20,.66); --ink40:rgba(11,14,20,.5); --ink12:rgba(11,14,20,.12); --ink06:rgba(11,14,20,.06);
+    --accent:#5f7fb0; --accent-dark:#bcd6ff; --snow:#eaf2ff;
     --sans:-apple-system,"SF Pro Text",system-ui,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;
     --display:"Onest",-apple-system,system-ui,sans-serif;
@@ -19,19 +19,26 @@
   body{font-family:var(--display);-webkit-font-smoothing:antialiased}
 
   .slide{display:none;position:relative;width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink)}
-  .slide.light{background:radial-gradient(1200px 700px at 8% 0%,#fbfaf6 0%,var(--paper) 60%,#ebe9e2 100%)}
-  .slide.dark{background:radial-gradient(1200px 800px at 90% 100%,#262626 0%,#121212 60%);color:var(--paper)}
-  body[data-s="1"] #s1,body[data-s="2"] #s2,body[data-s="3"] #s3,body[data-s="4"] #s4,body[data-s="5"] #s5{display:block}
+  .slide.light{background:radial-gradient(1200px 700px at 8% 0%,#ffffff 0%,var(--paper) 60%,#e6ebf2 100%)}
+  .slide.dark{background:radial-gradient(900px 520px at 72% 0%,rgba(191,216,255,.17),transparent 70%),radial-gradient(1000px 700px at 10% 110%,#10131c 0%,transparent 70%),#07080b;color:#f4f8ff}
+  .slide.dark::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-18Q1.5-1.5 18 0Q1.5 1.5 0 18Q-1.5 1.5-18 0Q-1.5-1.5 0-18Z' fill='%23eaf2ff'/%3E%3C/svg%3E") 640px 90px/22px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-18Q1.5-1.5 18 0Q1.5 1.5 0 18Q-1.5 1.5-18 0Q-1.5-1.5 0-18Z' fill='%23eaf2ff'/%3E%3C/svg%3E") 1380px 520px/16px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-18Q1.5-1.5 18 0Q1.5 1.5 0 18Q-1.5 1.5-18 0Q-1.5-1.5 0-18Z' fill='%23eaf2ff'/%3E%3C/svg%3E") 70px 780px/14px no-repeat;opacity:.75}
+  body[data-s="1"] #s1,body[data-s="2"] #s2,body[data-s="3"] #s3,body[data-s="4"] #s4,body[data-s="5"] #s5,body[data-s="6"] #s6{display:block}
 
   /* ---------- headline block ---------- */
   .copy{position:absolute;left:92px;top:104px;width:640px}
   .eyebrow{font:500 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink40);margin-bottom:26px}
-  .dark .eyebrow{color:rgba(244,243,239,.45)}
+  .dark .eyebrow{color:rgba(244,248,255,.6)}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+  .brand img{width:58px;height:58px;border-radius:13px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.35)}
+  .brand .eyebrow{margin:0}
   h1{font-weight:500;font-size:104px;line-height:.98;letter-spacing:-.045em}
   h1 em{font-style:normal;color:var(--accent)}
   .dark h1 em{color:var(--accent-dark)}
   .sub{margin-top:34px;font-size:31px;line-height:1.28;letter-spacing:-.015em;color:var(--ink60);font-weight:400;max-width:560px}
-  .dark .sub{color:rgba(244,243,239,.6)}
+  .dark .sub{color:rgba(244,248,255,.72)}
 
   /* ---------- desktop panel ---------- */
   .desk{position:absolute;border-radius:34px 0 0 0;overflow:hidden;
@@ -42,10 +49,10 @@
       #e8dfd6;
     box-shadow:0 0 0 1px rgba(0,0,0,.08),0 50px 100px -30px rgba(18,18,18,.35)}
   .dark .desk{background:
-      radial-gradient(500px 420px at 15% 20%,#5a3a52 0%,transparent 70%),
-      radial-gradient(560px 480px at 85% 10%,#2c3a66 0%,transparent 70%),
-      radial-gradient(600px 500px at 60% 100%,#28505c 0%,transparent 70%),
-      #1c1a22;
+      radial-gradient(500px 420px at 15% 20%,#2a3350 0%,transparent 70%),
+      radial-gradient(560px 480px at 85% 10%,#3a4d7a 0%,transparent 70%),
+      radial-gradient(600px 500px at 60% 100%,#1c3a4a 0%,transparent 70%),
+      #0d0f16;
     box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 100px -30px #000}
   .menubar{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
     background:rgba(255,255,255,.45);backdrop-filter:blur(20px);font:500 13px var(--sans);color:rgba(0,0,0,.78)}
@@ -58,8 +65,12 @@
   /* ---------- popover ---------- */
   .pop{position:absolute;width:360px;height:480px;background:var(--paper);border-radius:12px;overflow:hidden;transform:scale(1.3);transform-origin:0 0;
     box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 30px 70px rgba(0,0,0,.30);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-  .pop.dk{background:#141414;color:var(--paper);
-    --ink:#f4f3ef;--ink60:rgba(244,243,239,.6);--ink40:rgba(244,243,239,.4);--ink12:rgba(244,243,239,.12);--ink06:rgba(244,243,239,.06);--paper:#121212}
+  .pop.dk{background:#07080b;color:#f4f8ff;
+    --ink:#f4f8ff;--ink60:rgba(244,248,255,.7);--ink40:rgba(244,248,255,.52);--ink12:rgba(244,248,255,.14);--ink06:rgba(244,248,255,.07);--paper:#07080b}
+  .pop.dk::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(330px 230px at 50% 0,rgba(191,216,255,.24),transparent 72%)}
+  .pop.dk .sp{position:absolute;width:11px;height:11px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0-18Q1.5-1.5 18 0Q1.5 1.5 0 18Q-1.5 1.5-18 0Q-1.5-1.5 0-18Z' fill='%23eaf2ff'/%3E%3C/svg%3E") center/contain no-repeat}
+  .pop.dk .tile,.pop.dk .sr .plus{background:var(--snow);color:#07080b}
+  .pop .burst{position:absolute;right:24px;top:0;pointer-events:none}
   .pop .col{display:flex;flex-direction:column;height:100%}
   .glass{background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.5));
     box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 1px 0 rgba(255,255,255,.9) inset,0 2px 8px rgba(0,0,0,.05)}
@@ -119,13 +130,13 @@
   .chip .ck{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
   .chip .ck svg{width:16px;height:16px}
   .dark .chip{background:rgba(40,40,44,.7);color:var(--paper);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 20px 50px rgba(0,0,0,.5)}
-  .dark .chip .ck{background:var(--accent-dark);color:#121212}
+  .dark .chip .ck{background:var(--snow);color:#07080b}
 
   /* keycaps */
   .keys{position:absolute;display:flex;gap:16px}
   .cap{width:104px;height:104px;border-radius:24px;display:grid;place-items:center;font:500 46px var(--sans);color:var(--ink);
     background:linear-gradient(#ffffff,#eeece6);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 6px 0 #d3d0c6,0 16px 26px rgba(0,0,0,.2)}
-  .cap.k{background:linear-gradient(#2a2a2a,#121212);color:#fff;box-shadow:0 0 0 1px #000,0 6px 0 #000,0 16px 26px rgba(0,0,0,.35);font-family:var(--mono);font-weight:500}
+  .cap.k{background:linear-gradient(#2a2f3c,#0b0e14);color:#eaf2ff;box-shadow:0 0 0 1px #000,0 6px 0 #000,0 16px 26px rgba(0,0,0,.35);font-family:var(--mono);font-weight:500}
 
   /* faux editor window (slide 4) */
   .win{position:absolute;border-radius:16px;background:#1b1c20;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.4)}
@@ -138,27 +149,34 @@
   /* cards (slide 5) */
   .card{position:absolute;display:flex;gap:26px;align-items:center;width:600px;padding:30px 34px;border-radius:28px;
     background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 30px 60px rgba(0,0,0,.4);backdrop-filter:blur(20px)}
-  .card .ic{width:72px;height:72px;border-radius:20px;background:var(--paper);color:#121212;display:grid;place-items:center;flex:none}
+  .card .ic{width:72px;height:72px;border-radius:20px;background:var(--snow);color:#07080b;display:grid;place-items:center;flex:none}
   .card .ic svg{width:34px;height:34px}
   .card h3{font-weight:500;font-size:30px;letter-spacing:-.02em;margin-bottom:6px}
-  .card p{font-size:20px;line-height:1.35;color:rgba(244,243,239,.6)}
+  .card p{font-size:20px;line-height:1.35;color:rgba(244,248,255,.7)}
+  /* theme tiles (slide 5) */
+  .th{position:absolute;width:300px;height:176px;border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 24px 50px rgba(0,0,0,.45)}
+  .th .nm{font:500 22px var(--display);letter-spacing:-.01em}
+  .th .rw{display:flex;align-items:center;gap:12px}
+  .th .tl{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:600 12px var(--mono)}
+  .th .ln{flex:1;height:8px;border-radius:4px;opacity:.28}
+  .th .ln.s{flex:.55;margin-top:8px;height:6px;opacity:.18}
 </style>
 </head>
 <body>
 
 <!-- ============ 1 · KEYS ============ -->
-<section class="slide light" id="s1">
+<section class="slide dark" id="s1">
   <div class="copy">
-    <div class="eyebrow">Keyholdr</div>
+    <div class="brand"><img src="../export/AppIcon-1024.png" alt=""><div class="eyebrow">Keyholdr</div></div>
     <h1>Your keys, one <em>keystroke</em> away.</h1>
-    <p class="sub">A menu bar vault for your API keys. Search, copy, done.</p>
+    <p class="sub">A menu bar vault for your API keys. Search, copy, done — all on your Mac.</p>
   </div>
   <div class="desk" style="left:760px;top:118px;width:700px;height:860px">
     <div class="menubar"><div class="l"><b>Finder</b><span>File</span><span>Edit</span><span>View</span></div>
       <div class="r"><div class="tray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></div><span>Sat 19 Sep</span></div></div>
-    <div class="pop" style="left:100px;top:62px" id="pop1"></div>
+    <div class="pop dk" style="left:100px;top:62px" id="pop1"></div>
   </div>
-  <div class="chip" style="left:470px;top:668px"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Copied — GitHub (work)</div>
+  <div class="chip" style="left:470px;top:668px"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Copied — OpenAI (work)</div>
 </section>
 
 <!-- ============ 2 · TOUCH ID ============ -->
@@ -178,7 +196,7 @@
 <!-- ============ 3 · NOTES ============ -->
 <section class="slide light" id="s3">
   <div class="copy">
-    <div class="eyebrow">New · Notes</div>
+    <div class="eyebrow">Notes</div>
     <h1>Notes, right <em>beside</em> your keys.</h1>
     <p class="sub" style="max-width:500px">A scrap pad in the same popover. Paste, jot, copy. It autosaves.</p>
   </div>
@@ -191,7 +209,7 @@
 </section>
 
 <!-- ============ 4 · SUMMON ============ -->
-<section class="slide light" id="s4">
+<section class="slide dark" id="s4">
   <div class="copy">
     <div class="eyebrow">Always there</div>
     <h1>Summon it from <em>anywhere.</em></h1>
@@ -210,15 +228,30 @@
 
 <span class="k3"># paste from Keyholdr ↩</span></pre>
     </div>
-    <div class="pop" style="left:270px;top:100px" id="pop4"></div>
+    <div class="pop dk" style="left:270px;top:100px" id="pop4"></div>
   </div>
   <div class="keys" style="left:92px;top:640px">
     <div class="cap">⌃</div><div class="cap">⌥</div><div class="cap">⌘</div><div class="cap k">K</div>
   </div>
 </section>
 
-<!-- ============ 5 · LOCAL ============ -->
+<!-- ============ 5 · THEMES ============ -->
 <section class="slide dark" id="s5">
+  <div class="copy">
+    <div class="eyebrow">Themes</div>
+    <h1>Black, snow &amp; <em>every season.</em></h1>
+    <p class="sub">Midnight Snow by default. Or let Keyholdr follow the calendar through the year’s festivals.</p>
+  </div>
+  <div class="th" style="left:790px;top:110px;background:#07080b;color:#f4f8ff;background-image:radial-gradient(260px 150px at 50% 0,rgba(191,216,255,.25),transparent 72%)"><div class="nm">Midnight Snow</div><div><div class="rw"><div class="tl" style="background:#eaf2ff;color:#07080b">OA</div><div class="ln" style="background:#f4f8ff"></div></div><div class="rw"><div class="ln s" style="background:#f4f8ff"></div></div></div></div>
+  <div class="th" style="left:1110px;top:150px;background:#0b1b15;color:#f6f1e6"><div class="nm">Christmas</div><div><div class="rw"><div class="tl" style="background:#b02834;color:#fff">ST</div><div class="ln" style="background:#f6f1e6"></div></div><div class="rw"><div class="ln s" style="background:#f6f1e6"></div></div></div></div>
+  <div class="th" style="left:790px;top:320px;background:#1d0b22;color:#fbebcb"><div class="nm">Diwali</div><div><div class="rw"><div class="tl" style="background:#a8460f;color:#fff">GH</div><div class="ln" style="background:#fbebcb"></div></div><div class="rw"><div class="ln s" style="background:#fbebcb"></div></div></div></div>
+  <div class="th" style="left:1110px;top:360px;background:#1f1117;color:#fae3e9"><div class="nm">Cherry Blossom</div><div><div class="rw"><div class="tl" style="background:#b0426a;color:#fff">AW</div><div class="ln" style="background:#fae3e9"></div></div><div class="rw"><div class="ln s" style="background:#fae3e9"></div></div></div></div>
+  <div class="th" style="left:790px;top:530px;background:#171024;color:#f7ecf8"><div class="nm">Holi</div><div><div class="rw"><div class="tl" style="background:#b4216b;color:#fff">SU</div><div class="ln" style="background:#f7ecf8"></div></div><div class="rw"><div class="ln s" style="background:#f7ecf8"></div></div></div></div>
+  <div class="th" style="left:1110px;top:570px;background:#f5f7fa;color:#0b0e14;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 50px rgba(0,0,0,.45)"><div class="nm">Snow <span style="font-weight:400;opacity:.5">· light</span></div><div><div class="rw"><div class="tl" style="background:#0b0e14;color:#fff">AN</div><div class="ln" style="background:#0b0e14"></div></div><div class="rw"><div class="ln s" style="background:#0b0e14"></div></div></div></div>
+</section>
+
+<!-- ============ 6 · LOCAL ============ -->
+<section class="slide dark" id="s6">
   <div class="copy" style="top:230px">
     <div class="eyebrow">Privacy</div>
     <h1>Strictly <em>local.</em></h1>
@@ -253,11 +286,11 @@ const I = {
   I.print=`<svg viewBox="0 0 100 100"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>`;
 })();
 const KEYS = [
-  ['AW','AWS','personal',''],['GI','GitHub','work',''],['TW','Twilio','default',''],
-  ['ST','Stripe','live','11MO · ROTATE?'],['CL','Claude','learn',''],['VE','Vercel','production',''],['SU','Supabase','staging','']
+  ['OP','OpenAI','work',''],['ST','Stripe','live',''],['GI','GitHub','personal',''],
+  ['SU','Supabase','staging',''],['AN','Anthropic','dev',''],['AW','AWS','prod','8MO · ROTATE?']
 ];
 const NOTES = [
-  ['Deploy steps','git tag v1.7.1 && git push --tags','2H AGO'],
+  ['Deploy steps','git tag v1.8.0 && git push --tags','2H AGO'],
   ['Staging URL','https://staging.acme.dev/api/v2','YESTERDAY'],
   ['Webhook test','curl -X POST localhost:3000/hook -d @body.json','THU'],
   ['Standup — Thursday','Ship notes tab, review PR #142','THU'],
@@ -271,11 +304,11 @@ const noteRow=(n,hov)=>`<div class="row ${hov?'hov':''}"><div class="m"><div cla
 
 function keysPop(id,opts={}){
   const rows = KEYS.slice(0,opts.count||7).map((k,i)=>keyRow(k,i===opts.hover,i===opts.hover&&opts.copied)).join('');
-  document.getElementById(id).innerHTML = `<div class="col">${tabs('k',7,5)}${search('Search keys…',opts.q)}<div class="list">${rows}</div>${footer('7 KEYS','LOCKED AT REST',I.lock)}
-  ${opts.bio?`<div class="bio"><div class="card2"><div style="color:var(--accent-dark)">${I.print}</div><span>Touch ID</span><small>Unlock to copy “GitHub (work)”</small></div></div>`:''}</div>`;
+  document.getElementById(id).innerHTML = `<div class="col">${tabs('k',6,5)}${search('Search keys…',opts.q)}<div class="list">${rows}</div>${footer('6 KEYS','LOCKED AT REST',I.lock)}
+  ${opts.bio?`<div class="bio"><div class="card2"><div style="color:var(--accent-dark)">${I.print}</div><span>Touch ID</span><small>Unlock to copy “OpenAI (work)”</small></div></div>`:''}</div>`;
 }
 function notesPop(id,hover){
-  document.getElementById(id).innerHTML = `<div class="col">${tabs('n',7,5)}${search('Search notes…')}<div class="list">${NOTES.map((n,i)=>noteRow(n,i===hover)).join('')}</div>${footer('5 NOTES','PLAIN TEXT',I.unlock)}</div>`;
+  document.getElementById(id).innerHTML = `<div class="col">${tabs('n',6,5)}${search('Search notes…')}<div class="list">${NOTES.map((n,i)=>noteRow(n,i===hover)).join('')}</div>${footer('5 NOTES','PLAIN TEXT',I.unlock)}</div>`;
 }
 function editorPop(id){
   document.getElementById(id).innerHTML = `<div class="col"><div class="ehead"><div class="cb glass">${I.back}</div><div class="t">EDITED 2H AGO</div><div class="g"><div class="cb glass">${I.copy}</div><div class="cb glass">${I.trash}</div></div></div>
@@ -283,16 +316,21 @@ function editorPop(id){
   <div class="cmd">swift test
 ./build.sh --no-launch</div>
   Then tag and push:
-  <div class="cmd">git tag v1.7.1 && git push --tags</div>
-  Bump the Homebrew tap, then submit for review.<span class="caret"></span></div>${footer('','PLAIN TEXT',I.unlock).replace('<span></span>','<span></span>')}</div>`;
+  <div class="cmd">git tag v1.8.0 && git push --tags</div>
+  Bump the version, then submit for review.<span class="caret"></span></div>${footer('','PLAIN TEXT',I.unlock).replace('<span></span>','<span></span>')}</div>`;
 }
-keysPop('pop1',{hover:1,copied:true});
-keysPop('pop2',{hover:1,bio:true});
+keysPop('pop1',{hover:0,copied:true});
+keysPop('pop2',{hover:0,bio:true});
 notesPop('pop3a',0); editorPop('pop3b');
 keysPop('pop4',{q:'g'});
 (function(){const G=[['GI','GitHub','work',''],['GL','GitLab','ci',''],['GC','Google Cloud','prod',''],['GR','Groq','default',''],['GE','Gemini','codelab',''],['GD','GoDaddy','domains',''],['GF','Grafana','staging','']];
  document.getElementById('pop4').querySelector('.list').innerHTML=G.map((k,i)=>keyRow(k,i===0,false)).join('');})();
 
+const SP=[[172,3,9],[346,104,9]];
+['pop1','pop2','pop4'].forEach(id=>{const p=document.getElementById(id);SP.forEach(([x,y,z])=>{const e=document.createElement('i');e.className='sp';e.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px;opacity:.8`;p.appendChild(e)})});
+(function(){const b=document.createElement('div');b.className='burst';b.style.cssText='right:8px;top:126px';
+ b.innerHTML=[[-26,-12,9],[-14,12,7],[-40,5,8],[-6,-18,6]].map(([x,y,z])=>`<i class="sp" style="left:${x}px;top:${y}px;width:${z}px;height:${z}px"></i>`).join('');
+ document.getElementById('pop1').appendChild(b);})();
 const s = new URLSearchParams(location.search).get('s') || '1';
 document.body.dataset.s = s;
 </script>

@@ -25,7 +25,7 @@ re-run it rather than hand-editing the exported files.
 
 ## App Store screenshots
 
-`appstore/slides.html` holds the five App Store slides; `appstore/render.sh` renders them with
+`appstore/slides.html` holds the six App Store slides (dark-first, Midnight Snow); `appstore/render.sh` renders them with
 headless Chrome (fonts load from Google Fonts, so it needs network access) at the 2880×1800 Mac
 App Store Connect size, then downsizes each with `sips`.
 
@@ -34,4 +34,4 @@ branding/appstore/render.sh    # writes Keyholdr-appstore-screenshots/<size>/key
 ```
 
 `Keyholdr-appstore-screenshots/` (2880×1800, 2560×1600, 1440×900, 1280×800) is the only tracked
-copy, ready to upload. The intermediate masters in `appstore/export/` are gitignored.
+copy, ready to upload. The listing text, review notes and featuring nomination are in `appstore/listing.md`. The intermediate masters in `appstore/export/` are gitignored.
