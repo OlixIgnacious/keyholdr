@@ -44,10 +44,12 @@ enum KHTheme {
         dark: NSColor(srgbRed: 1, green: 1, blue: 1, alpha: 0.17)
     )
 
-    static var ink60: Color { ink.opacity(0.6) }
-    static var ink40: Color { ink.opacity(0.4) }
-    static var ink12: Color { ink.opacity(0.12) }
-    static var ink06: Color { ink.opacity(0.06) }
+    /// System "Increase contrast": lift the faint tiers so small text and hairlines stay legible.
+    private static var highContrast: Bool { NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast }
+    static var ink60: Color { ink.opacity(highContrast ? 0.85 : 0.66) }
+    static var ink40: Color { ink.opacity(highContrast ? 0.72 : 0.5) }
+    static var ink12: Color { ink.opacity(highContrast ? 0.4 : 0.12) }
+    static var ink06: Color { ink.opacity(highContrast ? 0.16 : 0.06) }
 
     /// Fill of primary buttons, badges and selected pills, and what sits on it.
     static var accent: Color { festive?.accent ?? ink }

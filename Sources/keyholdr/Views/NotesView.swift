@@ -27,6 +27,7 @@ struct NotesListView: View {
                                 .foregroundColor(KHTheme.ink40)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Clear search")
                     }
                 }
                 .padding(.horizontal, 12)
@@ -43,6 +44,7 @@ struct NotesListView: View {
                 }
                 .buttonStyle(.plain)
                 .help("New note (⌘N)")
+                .accessibilityLabel("New note (⌘N)")
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 10)
@@ -180,6 +182,7 @@ private struct NoteRowView: View {
                 }
                 .buttonStyle(.plain)
                 .help(confirmingDelete ? "Click again to delete" : "Delete note")
+                .accessibilityLabel(confirmingDelete ? "Click again to delete" : "Delete note")
                 .transition(.opacity)
             }
 
@@ -191,6 +194,7 @@ private struct NoteRowView: View {
             }
             .buttonStyle(.plain)
             .help("Copy note")
+            .accessibilityLabel("Copy note")
         }
         .padding(.vertical, 9)
         .padding(.horizontal, 10)
@@ -307,6 +311,7 @@ struct NoteEditorView: View {
                 }
                 .buttonStyle(.plain)
                 .help("Click again to delete")
+                .accessibilityLabel("Click again to delete")
             } else {
                 circleButton("trash", help: "Delete note") {
                     confirmingDelete = true
@@ -329,6 +334,7 @@ struct NoteEditorView: View {
         }
         .buttonStyle(.plain)
         .help(help)
+        .accessibilityLabel(help)
     }
 
     private var footer: some View {

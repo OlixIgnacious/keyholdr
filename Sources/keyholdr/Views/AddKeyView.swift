@@ -49,6 +49,7 @@ struct AddKeyView: View {
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Cancel")
             }
             .padding(.bottom, 4)
 
@@ -109,6 +110,7 @@ struct AddKeyView: View {
                                 .foregroundColor(KHTheme.ink60)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(showSecret ? "Hide key" : "Reveal key")
                     }
                 }
 

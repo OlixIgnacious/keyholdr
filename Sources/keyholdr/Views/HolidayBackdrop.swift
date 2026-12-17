@@ -110,6 +110,7 @@ private struct ColourSplashes: View {
 private struct SnowGlitter: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
 
     private static let glow = KHTheme.dynamicColor(
         light: NSColor(srgbRed: 143 / 255, green: 176 / 255, blue: 224 / 255, alpha: 0.30),
@@ -119,6 +120,11 @@ private struct SnowGlitter: View {
         dark: NSColor(srgbRed: 234 / 255, green: 242 / 255, blue: 1, alpha: 1))
 
     var body: some View {
+        // Increase Contrast: no sparkle behind the text.
+        if contrast == .standard { sparkle }
+    }
+
+    private var sparkle: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion)) { timeline in
             Canvas { context, size in
                 let time = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate

@@ -172,6 +172,7 @@ struct MainView: View {
                                     .foregroundColor(KHTheme.ink40)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("Dismiss")
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
@@ -201,6 +202,7 @@ struct MainView: View {
                             }
                             .buttonStyle(.plain)
                             .help(isOff ? "Turn on the theme" : "Turn off the theme")
+                            .accessibilityLabel(isOff ? "Turn on the theme" : "Turn off the theme")
                         }
 
                         Spacer()
@@ -220,6 +222,7 @@ struct MainView: View {
                         }
                         .buttonStyle(.plain)
                         .help(launchAtLogin ? "Keyholdr starts at login — click to disable" : "Start Keyholdr at login")
+                        .accessibilityLabel(launchAtLogin ? "Keyholdr starts at login — click to disable" : "Start Keyholdr at login")
 
                         #if !MAS_BUILD
                         Spacer().frame(width: 12)
@@ -357,6 +360,7 @@ struct MainView: View {
                                 .foregroundColor(KHTheme.ink40)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("Clear search")
                     }
                 }
                 .padding(.horizontal, 12)
@@ -378,6 +382,7 @@ struct MainView: View {
                 .buttonStyle(.plain)
                 .keyboardShortcut("n", modifiers: .command)
                 .help("Add new key (⌘N)")
+                .accessibilityLabel("Add new key (⌘N)")
 
                 Menu {
                     if Demo.isActive {
@@ -424,6 +429,7 @@ struct MainView: View {
                 .menuIndicator(.hidden)
                 .frame(width: 30, height: 30)
                 .help("Settings, export and import")
+                .accessibilityLabel("Settings, export and import")
                 #if MAS_BUILD
                 .popover(isPresented: $showingTerminalSetup) {
                     TerminalSetupView()
