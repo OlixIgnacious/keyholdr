@@ -1,13 +1,15 @@
 # Brand assets
 
-The app icon is the website's animated logo, frozen mid-sway: a grey balloon lifting a black
-house key on two dashed cords, on a paper-coloured macOS tile. `generate.py` builds every asset
-from one vector definition whose coordinates come straight from `key-balloon.gif`, so the icon
-and the site logo stay in step. It needs Python 3, Pillow and Google Chrome (to rasterise the
-SVG); `iconutil` (macOS) makes the `.icns`.
+The app icon is the website's logo, relit as **Midnight Snow**: a luminous balloon lifting a
+snow-white house key on two dashed cords, with a soft glow and a few glints, on a coal-black
+macOS tile. `generate.py` builds every asset from one vector definition whose coordinates
+come straight from `key-balloon.gif` (the site now serves the same drawing as `key-balloon.svg`),
+so the icon and the site logo stay in step. It needs Python 3, Pillow and Google Chrome (to
+rasterise the SVG); `iconutil` (macOS) makes the `.icns`.
 
 ```bash
 python3 branding/generate.py          # writes branding/export/
+python3 branding/generate.py paper    # the earlier look (grey balloon, black key, paper tile) → branding/export-paper/
 python3 branding/generate.py k        # alternate design (a key whose shaft is a K) → branding/export-k/
 ```
 
