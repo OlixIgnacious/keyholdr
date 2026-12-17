@@ -56,12 +56,18 @@ struct MainView: View {
             if let holiday = KHTheme.holiday { HolidayBackdrop(holiday: holiday) }
 
             if !hasSeenOnboarding {
-                OnboardingView {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                OnboardingView(
+                    onDismiss: {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                            hasSeenOnboarding = true
+                            showingAddSheet = true
+                        }
+                    },
+                    onDemo: Demo.isActive ? nil : {
                         hasSeenOnboarding = true
-                        showingAddSheet = true
+                        DemoLauncher.relaunch(demo: true)
                     }
-                }
+                )
                 .overlay { festiveDrift }
                 .transition(.opacity)
             } else if showingHelp {
@@ -374,6 +380,10 @@ struct MainView: View {
                 .help("Add new key (⌘N)")
 
                 Menu {
+                    if Demo.isActive {
+                        Button("Exit Demo") { DemoLauncher.relaunch(demo: false) }
+                        Divider()
+                    }
                     Button("How Keyholdr Works…") {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
                             showingHelp = true

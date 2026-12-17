@@ -4,6 +4,7 @@ struct OnboardingView: View {
     let onDismiss: () -> Void
     var ctaTitle: LocalizedStringKey = "Add your first key"
     var ctaShortcut: String? = "⌘N"
+    var onDemo: (() -> Void)? = nil
 
     var body: some View {
         ZStack {
@@ -81,7 +82,17 @@ struct OnboardingView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 20)
-                .padding(.bottom, 16)
+                .padding(.bottom, onDemo == nil ? 16 : 8)
+
+                if let onDemo {
+                    Button(action: onDemo) {
+                        Text("Look around with sample keys")
+                            .font(.system(size: 12))
+                            .foregroundColor(KHTheme.ink60)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, 16)
+                }
             }
         }
     }
