@@ -229,7 +229,9 @@ outright in non-interactive contexts so scripts can't silently wipe keys.
 
 ## Holiday themes
 
-Around a holiday the full-screen UI and the inline picker take its colors.
+The full-screen UI and the inline picker wear **Midnight Snow** unless another
+theme is chosen. Choose **Follow the Calendar** in the app (**⋯ → Themes**) and
+they take a holiday's colors around that holiday.
 Christmas (1–30 December) and New Year (31 December – 2 January) apply
 everywhere; the others follow the Region set in System Settings, not your
 location.
@@ -247,9 +249,9 @@ location.
 | Spain | `threeKings` |
 | Mexico | `threeKings`, `dayOfTheDead` |
 
-Set `KEYHOLDR_THEME=classic` to keep the usual colors, or to one of the values
-above to preview it on any date. Without it, the terminal follows the **Holiday
-Theme** choice made in the menu bar app (the signed builds share the setting). `NO_COLOR` still turns all color off.
+Set `KEYHOLDR_THEME=classic` to keep the usual colors, or to `midnightSnow` or one
+of the values above to preview it on any date. Without it, the terminal follows the **Themes**
+choice made in the menu bar app (the signed builds share the setting). `NO_COLOR` still turns all color off.
 
 ## Env var naming
 

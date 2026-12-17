@@ -13,10 +13,8 @@ struct OnboardingView: View {
                 Spacer()
 
                 // Logo mark
-                Image(systemName: "key.fill")
-                    .font(.system(size: 26, weight: .light))
-                    .foregroundColor(KHTheme.ink)
-                    .padding(.bottom, 10)
+                BalloonKey(height: 76)
+                    .padding(.bottom, 8)
 
                 Text(verbatim: "Keyholdr")
                     .font(.system(size: 18, weight: .semibold))

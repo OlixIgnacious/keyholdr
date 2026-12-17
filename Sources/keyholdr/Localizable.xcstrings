@@ -2561,40 +2561,6 @@
         }
       }
     },
-    "Holiday Theme" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feiertagsdesign"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tema festivo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thème de fête"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ホリデーテーマ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "节日主题"
-          }
-        }
-      }
-    },
     "How Keyholdr Works…" : {
       "localizations" : {
         "de" : {
@@ -3172,6 +3138,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "丰收节（Makar Sankranti）"
+          }
+        }
+      }
+    },
+    "Midnight Snow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitternachtsschnee"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieve de medianoche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neige de minuit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミッドナイトスノー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "午夜雪"
           }
         }
       }
@@ -4571,6 +4571,40 @@
         }
       }
     },
+    "Themes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Designs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thèmes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テーマ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题"
+          }
+        }
+      }
+    },
     "Then run `keyholdr` in Terminal." : {
       "localizations" : {
         "de" : {
@@ -4741,70 +4775,70 @@
         }
       }
     },
-    "Turn off the holiday theme" : {
+    "Turn off the theme" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weihnachtsdesign ausschalten"
+            "value" : "Design ausschalten"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desactivar el tema navideño"
+            "value" : "Desactivar el tema"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désactiver le thème de Noël"
+            "value" : "Désactiver le thème"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ホリデーテーマをオフにする"
+            "value" : "テーマをオフにする"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关闭节日主题"
+            "value" : "关闭主题"
           }
         }
       }
     },
-    "Turn on the holiday theme" : {
+    "Turn on the theme" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weihnachtsdesign einschalten"
+            "value" : "Design einschalten"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activar el tema navideño"
+            "value" : "Activar el tema"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activer le thème de Noël"
+            "value" : "Activer le thème"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ホリデーテーマをオンにする"
+            "value" : "テーマをオンにする"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开启节日主题"
+            "value" : "开启主题"
           }
         }
       }

@@ -51,7 +51,7 @@ enum KHTheme {
 
     /// Fill of primary buttons, badges and selected pills, and what sits on it.
     static var accent: Color { festive?.accent ?? ink }
-    static var onAccent: Color { festive == nil ? paper : .white }
+    static var onAccent: Color { festive?.onAccent ?? paper }
 
     static func dynamicColor(light: NSColor, dark: NSColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in

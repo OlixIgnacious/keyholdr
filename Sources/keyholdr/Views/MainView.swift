@@ -35,7 +35,7 @@ struct MainView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showingHelp = false
 
-    @AppStorage(HolidayTheme.preferenceKey) private var holidayChoice = HolidayTheme.automatic
+    @AppStorage(HolidayTheme.preferenceKey) private var holidayChoice = HolidayTheme.standard.rawValue
 
     @Environment(\.openURL) private var openURL
     private static let websiteURL = URL(string: "https://keyholdr.dev/")!
@@ -184,16 +184,17 @@ struct MainView: View {
                             .tracking(0.5)
                             .foregroundColor(KHTheme.ink40)
 
-                        // A shortcut to switch a showing theme off, and back to the calendar.
-                        if let holiday = KHTheme.holiday ?? calendarHoliday {
+                        // A shortcut to switch the theme off, and back to the default one.
+                        do {
+                            let holiday = KHTheme.holiday ?? HolidayTheme.standard
                             let isOff = holidayChoice == HolidayTheme.off
-                            Button(action: { holidayChoice = isOff ? HolidayTheme.automatic : HolidayTheme.off }) {
+                            Button(action: { holidayChoice = isOff ? HolidayTheme.standard.rawValue : HolidayTheme.off }) {
                                 Image(systemName: HolidayStyle.of(holiday).symbol)
                                     .font(.system(size: 10, weight: .medium))
                                     .foregroundColor(isOff ? KHTheme.ink40 : KHTheme.accent)
                             }
                             .buttonStyle(.plain)
-                            .help(isOff ? "Turn on the holiday theme" : "Turn off the holiday theme")
+                            .help(isOff ? "Turn on the theme" : "Turn off the theme")
                         }
 
                         Spacer()
@@ -292,11 +293,6 @@ struct MainView: View {
         }
     }
 
-    /// The holiday the footer switch would bring back, when themes are off.
-    private var calendarHoliday: Holiday? {
-        holidayChoice == HolidayTheme.off ? HolidayTheme.current(preference: nil) : nil
-    }
-
     @ViewBuilder
     private var festiveDrift: some View {
         if let holiday = KHTheme.holiday {
@@ -392,11 +388,13 @@ struct MainView: View {
                     }
                     #endif
                     Divider()
-                    Picker("Holiday Theme", selection: $holidayChoice) {
+                    Picker("Themes", selection: $holidayChoice) {
                         Text("Follow the Calendar").tag(HolidayTheme.automatic)
                         Text("Off").tag(HolidayTheme.off)
                         Divider()
-                        ForEach(Holiday.allCases, id: \.self) { holiday in
+                        Text(Holiday.midnightSnow.title).tag(Holiday.midnightSnow.rawValue)
+                        Divider()
+                        ForEach(Holiday.allCases.filter { $0 != .midnightSnow }, id: \.self) { holiday in
                             Text(holiday.title).tag(holiday.rawValue)
                         }
                     }
@@ -449,9 +447,13 @@ struct MainView: View {
             if filteredKeys.isEmpty {
                 VStack(spacing: 14) {
                     Spacer()
-                    Image(systemName: searchText.isEmpty ? "key" : "magnifyingglass")
-                        .font(.system(size: 28, weight: .light))
-                        .foregroundColor(KHTheme.ink40)
+                    if searchText.isEmpty {
+                        BalloonKey(height: 64)
+                    } else {
+                        Image(systemName: "magnifyingglass")
+                            .font(.system(size: 28, weight: .light))
+                            .foregroundColor(KHTheme.ink40)
+                    }
 
                     Text(searchText.isEmpty ? "No keys yet." : "No matching keys.")
                         .font(.system(size: 13))

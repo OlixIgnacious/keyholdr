@@ -90,12 +90,13 @@ clipboard, and the vault locks itself again.
 </table>
 </div>
 
-### Holiday themes
+### Themes
 
-Keyholdr dresses up for Christmas and New Year, and for holidays that match the
-Region set in System Settings, such as Diwali, Lunar New Year or Oktoberfest
-([full list](docs/CLI.md#holiday-themes)). Under **⋯ → Holiday Theme** you can
-follow the calendar, keep any one theme on, or switch themes off. The terminal
+Keyholdr wears **Midnight Snow** by default: coal-black (or cool white in light
+mode) with a soft snow glow. Under **⋯ → Themes** you can pick a holiday look,
+follow the calendar (Christmas and New Year, plus holidays that match the Region
+set in System Settings, such as Diwali, Lunar New Year or Oktoberfest;
+[full list](docs/CLI.md#holiday-themes)), or switch themes off. The terminal
 follows the same choice.
 
 ## Install
