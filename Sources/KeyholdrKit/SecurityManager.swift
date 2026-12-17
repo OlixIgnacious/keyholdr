@@ -22,6 +22,10 @@ public class SecurityManager: ObservableObject {
         if isUnlocked {
             return true
         }
+        if Demo.isActive {
+            isUnlocked = true
+            return true
+        }
 
         let context = LAContext()
         var error: NSError?
