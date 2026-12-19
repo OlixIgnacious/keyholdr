@@ -44,7 +44,7 @@ let package = Package(
             ],
             // The String Catalog is compiled into the .app by build.sh / build-mas.sh
             // (xcstringstool), so SwiftUI finds it in Bundle.main.
-            exclude: ["Keyholdr.entitlements", "Keyholdr-CLI.entitlements", "Localizable.xcstrings"]
+            exclude: ["Keyholdr.entitlements", "Keyholdr-CLI.entitlements", "Localizable.xcstrings", "PrivacyInfo.xcprivacy"]
         ),
         // The terminal companion: keyholdr list / get / run.
         .executableTarget(
