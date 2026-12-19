@@ -15,6 +15,8 @@ struct HolidayStyle: Sendable {
     }
 
     let paper, paperSoft, ink, accent: Color
+    /// What is drawn on `accent`: white for the holidays, ink-dark on Midnight Snow's snow-white one.
+    var onAccent: Color = .white
     /// SF Symbol for the footer switch.
     let symbol: String
     let garland: Garland
@@ -42,14 +44,17 @@ struct HolidayStyle: Sendable {
 
     /// `light` and `dark` are (paper, recessed paper, ink). White must read on `accent`.
     private static func style(
-        light: (Int, Int, Int), dark: (Int, Int, Int), accent: Int,
+        light: (Int, Int, Int), dark: (Int, Int, Int), accent: Int, accentDark: Int? = nil,
+        onAccent: (light: Int, dark: Int)? = nil,
         symbol: String, garland: Garland, garlandColors: [Color] = [], drift: Drift,
         fireworks: [Color] = []
     ) -> HolidayStyle {
         func pair(_ l: Int, _ d: Int) -> Color { KHTheme.dynamicColor(light: rgb(l), dark: rgb(d)) }
         return HolidayStyle(
             paper: pair(light.0, dark.0), paperSoft: pair(light.1, dark.1), ink: pair(light.2, dark.2),
-            accent: Color(nsColor: rgb(accent)), symbol: symbol,
+            accent: accentDark.map { pair(accent, $0) } ?? Color(nsColor: rgb(accent)),
+            onAccent: onAccent.map { pair($0.light, $0.dark) } ?? .white,
+            symbol: symbol,
             garland: garland, garlandColors: garlandColors, drift: drift, fireworks: fireworks)
     }
 
@@ -60,6 +65,12 @@ struct HolidayStyle: Sendable {
         let party = colors(0xDB383D, 0xF2B838, 0x33A661, 0x458CE6)
 
         switch holiday {
+        case .midnightSnow:
+            // Coal-black with a cool snow glow; "Snow" (cool white paper, ink-blue text) in light mode.
+            return style(light: (0xF5F7FA, 0xE9EDF3, 0x0B0E14), dark: (0x07080B, 0x0E1016, 0xF4F8FF),
+                         accent: 0x0B0E14, accentDark: 0xEAF2FF, onAccent: (light: 0xFFFFFF, dark: 0x07080B),
+                         symbol: "sparkles", garland: .none,
+                         drift: Drift(shape: .dot, colors: [snow], count: 22))
         case .christmas:
             return style(light: (0xF9F5ED, 0xF0EADE, 0x123B2A), dark: (0x0B1B15, 0x12261E, 0xF6F1E6),
                          accent: 0xB02834, symbol: "snowflake", garland: .lights, garlandColors: party,

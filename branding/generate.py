@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Builds the Keyholdr app icon assets from one vector definition.
 
-Default design ("balloon"): the same picture as the website's animated logo — a balloon
-lifting a black house key on two dashed cords — set on a paper-coloured macOS tile.
-An alternate "k" design (a key whose shaft is the stem of a K) is kept for comparison.
+Default design ("snow", Midnight Snow): the website's logo — a balloon lifting a house key on
+two dashed cords — relit: a luminous balloon and a snow-white key with a soft glow and a few
+glints, on a coal-black macOS tile. "paper" is the earlier look (grey balloon, black key, paper
+tile). A "k" design (a key whose shaft is the stem of a K) is kept for comparison.
 
-Outputs in branding/export/ (or export-k/ for the alternate):
+Outputs in branding/export/ (or export-<design>/ for the others):
   AppIcon.icns, AppIcon-1024.png   macOS icon (artwork on Apple's 824/1024 grid, with shadow)
   keyholdr-icon.svg                the coloured icon as a vector
   keyholdr-mark.svg                the key alone, one colour (currentColor)
   MenuBarIcon*.png                 black template glyph, 18 pt at @1x/@2x/@3x
 
 Rasterising uses headless Chrome, so nothing beyond Python + Pillow + Chrome is needed.
-Usage: python3 branding/generate.py [balloon|k]
+Usage: python3 branding/generate.py [snow|paper|k]
 """
 import math, os, subprocess, sys, shutil, tempfile
 from pathlib import Path
@@ -113,27 +114,40 @@ def key_group(fill=INK, rotate=True):
     rot = f' transform="rotate({LEAN} {ATTACH[0]} {ATTACH[1]})"' if rotate else ""
     return f'<g{rot}><path d="{bow}" fill="{fill}" fill-rule="evenodd"/><path d="{blade}" fill="{fill}"/></g>'
 
-def cords(color=INK):
+def cords(color=INK, width=6):
     """Two dashed cords from the balloon down to the (swayed) key."""
     tops = [(205, 432), (287, 432)]
     ends = [_rot((238, 517)), _rot((262, 517))]
-    return "".join(f'<path d="M{t[0]} {t[1]} L{e[0]:.1f} {e[1]:.1f}" stroke="{color}" stroke-width="6" stroke-dasharray="15 9" fill="none"/>'
+    return "".join(f'<path d="M{t[0]} {t[1]} L{e[0]:.1f} {e[1]:.1f}" stroke="{color}" stroke-width="{width}" stroke-dasharray="15 9" fill="none"/>'
                    for t, e in zip(tops, ends))
 
 ART_SCALE, ART_TILT = 0.78, 0.0
 
-def balloon_art(scale=None, tilt=None):
+def balloon_art(scale=None, tilt=None, ink=INK, glow=False):
     """Balloon + cords + key, centred on (512,512) of the 1024 canvas (optionally tilted)."""
     scale = ART_SCALE if scale is None else scale
     tilt = ART_TILT if tilt is None else tilt
     cx, cy = 243.0, (23 + 962) / 2                      # logo bbox centre in GIF coords
     tx, ty = 512 - cx * scale, 512 - cy * scale
+    hang = f'{cords(ink, 10 if glow else 6)}{key_group(ink)}'
+    if glow:
+        hang = f'<g filter="url(#glow)">{hang}</g>'
+    halo = ' filter="url(#glow)"' if glow else ""
+    balloon = f'<circle cx="{BALLOON_C[0]}" cy="{BALLOON_C[1]}" r="{BALLOON_R}" fill="url(#balloon)"{halo}/>'
     return (f'<g transform="rotate({tilt} 512 512) translate({tx:.2f} {ty:.2f}) scale({scale})">'
-            f'<circle cx="{BALLOON_C[0]}" cy="{BALLOON_C[1]}" r="{BALLOON_R}" fill="url(#balloon)"/>'
-            f'{cords()}{key_group()}</g>')
+            f'{hang}{balloon}</g>')
+
+def glint(cx, cy, r, opacity=1.0):
+    """A four-point sparkle."""
+    q = r * 0.16
+    pts = [(cx, cy - r), (cx + q, cy - q), (cx + r, cy), (cx + q, cy + q),
+           (cx, cy + r), (cx - q, cy + q), (cx - r, cy), (cx - q, cy - q)]
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
+    return f'<path d="{d}" fill="#fff" fill-opacity="{opacity}" filter="url(#glow)"/>'
 
 # ---------------------------------------------------------------- svg
-def icon_svg(design="balloon", shadow=True, size=1024):
+def icon_svg(design="snow", shadow=True, size=1024):
+    sheen = 0.55                                        # top highlight strength; lower on the dark tile
     path = squircle(512, 512, 412)                      # 824 artwork on the 1024 grid
     sh = ('<filter id="sh" x="-20%" y="-20%" width="140%" height="150%">'
           '<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1c1a14" flood-opacity="0.28"/></filter>') if shadow else ""
@@ -145,6 +159,16 @@ def icon_svg(design="balloon", shadow=True, size=1024):
         tint = ('<rect x="100" y="100" width="824" height="824" fill="url(#blue)"/><rect x="100" y="100" width="824" height="824" fill="url(#violet)"/>'
                 '<path d="M100 640 C 330 690, 520 800, 760 924 L100 924 Z" fill="#fff" fill-opacity="0.16"/>')
         art = mark_group()
+    elif design == "snow":
+        # Midnight Snow: coal-black tile, cool glow behind a luminous balloon, snow-white key.
+        defs = ('<radialGradient id="base" cx="0.5" cy="0.12" r="0.95"><stop offset="0" stop-color="#1D2334"/><stop offset="0.55" stop-color="#0B0D13"/><stop offset="1" stop-color="#050609"/></radialGradient>'
+                '<radialGradient id="balloon" cx="0.36" cy="0.30" r="0.85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#D5E3F8"/><stop offset="1" stop-color="#8FA9D0"/></radialGradient>'
+                '<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#BFD8FF" stop-opacity="0.42"/><stop offset="0.5" stop-color="#BFD8FF" stop-opacity="0.12"/><stop offset="1" stop-color="#BFD8FF" stop-opacity="0"/></radialGradient>'
+                '<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+        tint = ('<circle cx="512" cy="306" r="330" fill="url(#halo)"/>'
+                + glint(742, 236, 36) + glint(292, 612, 24, 0.9) + glint(752, 640, 17, 0.75) + glint(376, 196, 14, 0.6))
+        art = balloon_art(ink="#F4F8FF", glow=True)
+        sheen = 0.10
     else:
         defs = ('<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF9F6"/><stop offset="1" stop-color="#ECEAE4"/></linearGradient>'
                 '<radialGradient id="balloon" cx="0.36" cy="0.30" r="0.85"><stop offset="0" stop-color="#ABAAA8"/><stop offset="1" stop-color="#92918E"/></radialGradient>')
@@ -154,7 +178,7 @@ def icon_svg(design="balloon", shadow=True, size=1024):
 <defs>
   <path id="shape" d="{path}"/>
   <clipPath id="sq"><use href="#shape"/></clipPath>
-  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="{sheen}"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
   {defs}
   {sh}
 </defs>
@@ -162,12 +186,12 @@ def icon_svg(design="balloon", shadow=True, size=1024):
 <g clip-path="url(#sq)">
   {tint}
   <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
-  <use href="#shape" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="3"/>
+  <use href="#shape" fill="none" stroke="#fff" stroke-opacity="{0.22 if design == "snow" else 0.75}" stroke-width="3"/>
 </g>
 {art}
 </svg>'''
 
-def mark_svg(design="balloon", color="currentColor", pad=20):
+def mark_svg(design="snow", color="currentColor", pad=20):
     """The glyph alone, one colour. Balloon design: the key only (the balloon adds nothing at 18 pt)."""
     if design == "k":
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{293-pad} {262-pad} {456+2*pad} {514+2*pad}">'
@@ -215,8 +239,8 @@ def svg_html(svg, height):
     sized = svg.replace("<svg ", '<svg height="%d" ' % height, 1)
     return f'<div style="height:{height}px;line-height:0">{sized}</div>'
 
-def build_all(design="balloon"):
-    out = OUT if design == "balloon" else ROOT / f"export-{design}"
+def build_all(design="snow"):
+    out = OUT if design == "snow" else ROOT / f"export-{design}"
     out.mkdir(exist_ok=True)
     (out / "keyholdr-icon.svg").write_text(tight(icon_svg(design, shadow=False)))
     (out / "keyholdr-mark.svg").write_text(mark_svg(design))
@@ -244,7 +268,7 @@ def build_all(design="balloon"):
     return out
 
 if __name__ == "__main__":
-    design = sys.argv[1] if len(sys.argv) > 1 else "balloon"
+    design = sys.argv[1] if len(sys.argv) > 1 else "snow"
     out = build_all(design)
     for f in sorted(out.rglob("*")):
         if f.is_file(): print(f"{f.relative_to(ROOT.parent)}  {f.stat().st_size:,} B")

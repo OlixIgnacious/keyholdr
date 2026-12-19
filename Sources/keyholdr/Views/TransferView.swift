@@ -38,6 +38,7 @@ struct TransferView: View {
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Cancel")
             }
             .padding(.bottom, 4)
 

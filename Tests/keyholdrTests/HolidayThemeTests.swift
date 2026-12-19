@@ -68,12 +68,17 @@ import Testing
             HolidayTheme.current(on: date(day), timeZone: utc, region: nil, preference: preference,
                                  environment: env.map { ["KEYHOLDR_THEME": $0] } ?? [:])
         }
-        #expect(current("2026-12-10") == .christmas)
+        // Nothing chosen (or something unknown): the standard look, whatever the date.
+        #expect(current("2026-12-10") == .midnightSnow)
+        #expect(current("2026-06-10") == .midnightSnow)
+        #expect(current("2026-12-10", "nonsense") == .midnightSnow)
+        // "Follow the Calendar" brings the holidays back.
         #expect(current("2026-12-10", HolidayTheme.automatic) == .christmas)
-        #expect(current("2026-12-10", "nonsense") == .christmas)
+        #expect(current("2026-06-10", HolidayTheme.automatic) == nil)
         #expect(current("2026-12-10", HolidayTheme.off) == nil)
         #expect(current("2026-06-10", "diwali") == .diwali)
-        #expect(current("2026-06-10") == nil)
+        #expect(current("2026-06-10", "midnightSnow") == .midnightSnow)
+        #expect(Holiday.allCases.first == .midnightSnow)
         #expect(current("2026-12-10", "diwali", env: "classic") == nil)
         #expect(current("2026-12-10", HolidayTheme.off, env: "lunarNewYear") == .lunarNewYear)
     }

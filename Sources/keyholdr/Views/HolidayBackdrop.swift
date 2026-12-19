@@ -21,6 +21,7 @@ struct HolidayBackdrop: View {
         ZStack {
             if holiday == .republicDay || holiday == .indiaIndependenceDay { TricolourBackdrop() }
             if holiday == .holi { ColourSplashes() }
+            if holiday == .midnightSnow { SnowGlitter() }
             if let lettering {
                 Text(verbatim: lettering)
                     .font(.system(size: 150))
@@ -98,6 +99,65 @@ private struct ColourSplashes: View {
                     dot(cos(angle) * reach, sin(angle) * reach, radius * (0.09 + 0.2 * (1 - uneven)))
                 }
                 context.fill(blot, with: .color(color.opacity(0.2)))
+            }
+        }
+    }
+}
+
+/// Midnight Snow's lighting: a cool glow falling from the top and a handful of
+/// four-point glints that flare and fade. Drawn with shapes only, at 20 fps, and it
+/// holds a still frame under Reduce Motion (and drops the glow under Reduce Transparency).
+private struct SnowGlitter: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    private static let glow = KHTheme.dynamicColor(
+        light: NSColor(srgbRed: 143 / 255, green: 176 / 255, blue: 224 / 255, alpha: 0.30),
+        dark: NSColor(srgbRed: 191 / 255, green: 216 / 255, blue: 1, alpha: 0.20))
+    private static let glint = KHTheme.dynamicColor(
+        light: NSColor(srgbRed: 127 / 255, green: 156 / 255, blue: 200 / 255, alpha: 1),
+        dark: NSColor(srgbRed: 234 / 255, green: 242 / 255, blue: 1, alpha: 1))
+
+    var body: some View {
+        // Increase Contrast: no sparkle behind the text.
+        if contrast == .standard { sparkle }
+    }
+
+    private var sparkle: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion)) { timeline in
+            Canvas { context, size in
+                let time = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
+                if !reduceTransparency {
+                    context.fill(
+                        Path(CGRect(origin: .zero, size: size)),
+                        with: .radialGradient(Gradient(colors: [Self.glow, .clear]),
+                                              center: CGPoint(x: size.width / 2, y: 0),
+                                              startRadius: 0, endRadius: size.width * 0.85))
+                }
+                for index in 0..<14 {
+                    // Stable pseudo-random numbers in 0..<1 per glint.
+                    let seed = Double(index) + 1
+                    let a = (seed * 0.6180339887).truncatingRemainder(dividingBy: 1)
+                    let b = (seed * 0.7548776662).truncatingRemainder(dividingBy: 1)
+                    let c = (seed * 0.5698402910).truncatingRemainder(dividingBy: 1)
+                    let flare = pow(max(0, sin(time * (0.5 + 0.6 * c) + seed * 2.1)), 8)
+                    let radius = 3 + 4 * b
+                    let center = CGPoint(x: a * size.width, y: b * b * size.height)
+                    let opacity = 0.14 + 0.86 * flare
+                    var star = Path()
+                    let pinch = radius * 0.16
+                    star.move(to: CGPoint(x: center.x, y: center.y - radius))
+                    star.addLine(to: CGPoint(x: center.x + pinch, y: center.y - pinch))
+                    star.addLine(to: CGPoint(x: center.x + radius, y: center.y))
+                    star.addLine(to: CGPoint(x: center.x + pinch, y: center.y + pinch))
+                    star.addLine(to: CGPoint(x: center.x, y: center.y + radius))
+                    star.addLine(to: CGPoint(x: center.x - pinch, y: center.y + pinch))
+                    star.addLine(to: CGPoint(x: center.x - radius, y: center.y))
+                    star.addLine(to: CGPoint(x: center.x - pinch, y: center.y - pinch))
+                    star.closeSubpath()
+                    context.fill(star, with: .color(Self.glint.opacity(opacity)))
+                }
             }
         }
     }
