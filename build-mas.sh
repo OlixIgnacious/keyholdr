@@ -78,6 +78,8 @@ cat <<EOF > "$APP_DIR/Contents/Info.plist"
     <string>$VERSION</string>
     <key>CFBundleVersion</key>
     <string>$BUILD</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.developer-tools</string>
     <key>LSMinimumSystemVersion</key>
