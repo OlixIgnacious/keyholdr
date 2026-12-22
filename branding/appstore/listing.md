@@ -66,7 +66,8 @@ Submit 2–3 weeks before the date you want. Fields, in plain words:
   Touch ID on every copy; Liquid Glass on macOS 26 with a clean fallback; six languages; full VoiceOver
   actions and Increase Contrast / Reduce Motion support; themes that follow the festivals of the year,
   including Diwali, Lunar New Year, Holi and Cherry Blossom.
-- **Moment to tie to:** winter / New Year. Propose an In-App Event "Midnight Snow" for the launch week.
+- **Moment to tie to:** winter in general (January–February), not a single holiday: Midnight Snow is a
+  black-and-snow look made for the season. Propose an In-App Event "Midnight Snow" for the launch week.
 - **Assets to attach:** the six screenshots, the 1024 icon, and a 15–30 s app preview (not yet made).
 
 ## In-App Event (optional, ships with the update)
