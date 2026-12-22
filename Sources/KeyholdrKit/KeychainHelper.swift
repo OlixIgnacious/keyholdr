@@ -7,6 +7,7 @@ public struct KeychainHelper {
 
     @discardableResult
     public static func save(secret: String, for id: UUID) -> Bool {
+        if Demo.isActive { DemoVault.shared.set(secret, for: id); return true }
         guard let data = secret.data(using: .utf8) else { return false }
         let account = id.uuidString
 
@@ -65,6 +66,10 @@ public struct KeychainHelper {
 
     /// Same query as `retrieve`, but reports why it found nothing.
     public static func lookup(for id: UUID, context: LAContext? = nil) -> Lookup {
+        if Demo.isActive {
+            let secret = DemoVault.shared.secret(for: id)
+            return Lookup(secret: secret, status: secret == nil ? errSecItemNotFound : errSecSuccess)
+        }
         let account = id.uuidString
         var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -110,6 +115,7 @@ public struct KeychainHelper {
 
     @discardableResult
     public static func saveMetadataBackup(_ data: Data) -> Bool {
+        if Demo.isActive { return true }
         let deleteQuery: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -129,6 +135,7 @@ public struct KeychainHelper {
     }
 
     public static func retrieveMetadataBackup() -> Data? {
+        if Demo.isActive { return nil }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -148,6 +155,7 @@ public struct KeychainHelper {
 
     @discardableResult
     public static func delete(for id: UUID) -> Bool {
+        if Demo.isActive { DemoVault.shared.remove(id); return true }
         let account = id.uuidString
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,

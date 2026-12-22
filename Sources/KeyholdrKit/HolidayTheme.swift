@@ -1,8 +1,11 @@
 import Foundation
 
-/// A holiday Keyholdr dresses up for. The raw value is what `KEYHOLDR_THEME` takes.
+/// A theme Keyholdr can wear: a holiday, or `midnightSnow`, which is never chosen by
+/// the calendar, only by hand in the Themes menu (or `KEYHOLDR_THEME=midnightSnow`).
+/// The raw value is what `KEYHOLDR_THEME` takes.
 public enum Holiday: String, CaseIterable, Sendable {
-    case christmas, newYear, diwali, holi, lunarNewYear, halloween, independenceDay,
+    case midnightSnow,
+         christmas, newYear, diwali, holi, lunarNewYear, halloween, independenceDay,
          thanksgiving, cherryBlossom, oktoberfest, bastilleDay, dayOfTheDead, threeKings,
          sankranti, republicDay, indiaIndependenceDay, ganeshChaturthi, dussehra
 }
@@ -15,8 +18,10 @@ public enum HolidayTheme {
     /// `Holiday` raw value to keep that theme on. The app and the sandboxed CLI
     /// share these defaults.
     public static let preferenceKey = "holidayTheme"
-    /// Follow the calendar. Also what an unset or unknown value means.
+    /// Follow the calendar for the holiday looks.
     public static let automatic = "automatic"
+    /// What Keyholdr wears until a choice is made, and for an unknown saved value.
+    public static let standard = Holiday.midnightSnow
     public static let off = "off"
 
     /// The holiday to draw, if any. `KEYHOLDR_THEME=classic` (off) or
@@ -33,8 +38,8 @@ public enum HolidayTheme {
         if let forced = Holiday.allCases.first(where: { $0.rawValue.lowercased() == override }) { return forced }
 
         if preference == off { return nil }
-        if let chosen = preference.flatMap(Holiday.init(rawValue:)) { return chosen }
-        return inSeason(on: date, timeZone: timeZone, region: region)
+        if preference == automatic { return inSeason(on: date, timeZone: timeZone, region: region) }
+        return preference.flatMap(Holiday.init(rawValue:)) ?? standard
     }
 
     /// What the calendar says, ignoring the opt-out and the environment.

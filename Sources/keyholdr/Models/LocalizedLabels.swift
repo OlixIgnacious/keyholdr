@@ -71,9 +71,10 @@ extension NoteItem {
 }
 
 extension Holiday {
-    /// Name shown in the Holiday Theme menu.
+    /// Name shown in the Themes menu.
     var title: String {
         switch self {
+        case .midnightSnow: String(localized: "Midnight Snow")
         case .christmas: String(localized: "Christmas")
         case .newYear: String(localized: "New Year")
         case .diwali: String(localized: "Diwali")

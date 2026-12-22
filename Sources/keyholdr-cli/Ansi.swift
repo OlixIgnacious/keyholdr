@@ -23,6 +23,7 @@ enum Ansi {
     private static let palette: (text: (Int, Int, Int), bar: (Int, Int, Int)) = {
         switch holiday {
         case nil: return (terracotta, terracotta)
+        case .midnightSnow: return ((143, 176, 224), (234, 242, 255))
         case .christmas: return ((62, 166, 104), (176, 40, 52))
         case .newYear: return ((196, 154, 46), (138, 106, 18))
         case .diwali: return ((226, 135, 28), (168, 70, 15))
@@ -46,7 +47,8 @@ enum Ansi {
     static let accent = "\u{1B}[38;2;\(palette.text.0);\(palette.text.1);\(palette.text.2)m"
     static let accentBg = "\u{1B}[48;2;\(palette.bar.0);\(palette.bar.1);\(palette.bar.2)m"
     /// Text drawn on `accentBg`.
-    static let onAccent = holiday == nil ? "\u{1B}[38;2;38;38;38m" : "\u{1B}[38;2;255;255;255m"
+    static let onAccent = holiday == nil ? "\u{1B}[38;2;38;38;38m"
+        : holiday == .midnightSnow ? "\u{1B}[38;2;7;8;11m" : "\u{1B}[38;2;255;255;255m"
     static let green = "\u{1B}[38;5;108m"
     static let red = "\u{1B}[38;5;167m"
 

@@ -13,6 +13,7 @@ struct KeyRowView: View {
     @State private var revealedSecret: String? = nil
     @State private var isCopied = false
     @State private var isHovered = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 12) {
@@ -73,13 +74,32 @@ struct KeyRowView: View {
             }
             .buttonStyle(.plain)
             .help("Copy key")
+            .accessibilityLabel("Copy key")
         }
         .padding(.vertical, 9)
         .padding(.horizontal, 10)
         .background(isHovered ? KHTheme.ink06 : Color.clear)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .contentShape(Rectangle())
+        .overlay(alignment: .trailing) {
+            if isCopied && KHTheme.holiday == .midnightSnow && !reduceMotion {
+                CopyGlint().padding(.trailing, 6).allowsHitTesting(false)
+            }
+        }
         .animation(.easeInOut(duration: 0.15), value: isHovered)
+        // The hover-only buttons can't be reached with VoiceOver, so expose them as actions.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(item.platform)
+        .accessibilityValue(item.label)
+        .accessibilityHint(item.isStale
+            ? Text("This secret hasn't changed in \(item.localizedAgeDescription). Consider rotating it.")
+            : Text(verbatim: ""))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction(named: Text("Copy key"), copyToClipboard)
+        .accessibilityAction(named: Text(revealedSecret != nil ? "Hide key" : "Reveal key"), toggleReveal)
+        .accessibilityAction(named: Text("Edit details"), onEdit)
+        .accessibilityAction(named: Text("Delete key"), onDelete)
+        .accessibilityAction(.default, copyToClipboard)
         .onHover { hovering in
             isHovered = hovering
             // Hide the key automatically when hovering away from the row
@@ -103,6 +123,7 @@ struct KeyRowView: View {
         }
         .buttonStyle(.plain)
         .help(help)
+        .accessibilityLabel(help)
     }
 
     private func toggleReveal() {
@@ -143,5 +164,26 @@ struct KeyRowView: View {
                 }
             }
         }
+    }
+}
+
+/// A short burst of glints from the COPY label — Midnight Snow's "copied" flourish.
+private struct CopyGlint: View {
+    @State private var out = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<4, id: \.self) { i in
+                Image(systemName: "sparkle")
+                    .font(.system(size: i.isMultiple(of: 2) ? 8 : 6, weight: .bold))
+                    .foregroundColor(KHTheme.ink)
+                    .offset(x: out ? CGFloat([-26, -14, -34, -8][i]) : -6,
+                            y: out ? CGFloat([-9, 10, 6, -13][i]) : 0)
+                    .opacity(out ? 0 : 0.9)
+                    .scaleEffect(out ? 0.4 : 1.1)
+            }
+        }
+        .accessibilityHidden(true)
+        .onAppear { withAnimation(.easeOut(duration: 0.7)) { out = true } }
     }
 }

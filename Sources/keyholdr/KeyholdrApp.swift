@@ -8,6 +8,9 @@ struct KeyholdrApp: App {
     @StateObject private var appState = AppState()
 
     init() {
+        // `Keyholdr --demo`: sample vault, nothing real touched (see Demo.swift).
+        if CommandLine.arguments.contains("--demo") { setenv("KEYHOLDR_DEMO", "1", 1) }
+        Demo.reset()
         // Hides the Dock icon programmatically, rendering the app only in the menu bar
         NSApplication.shared.setActivationPolicy(.accessory)
         LaunchAtLogin.clearInvoluntaryRegistrationIfNeeded()

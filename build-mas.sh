@@ -14,8 +14,8 @@ set -e
 # Keep VERSION/BUILD in sync with the CFBundleShortVersionString/
 # CFBundleVersion in build.sh — App Store Connect needs a new BUILD for
 # every resubmission.
-VERSION="1.8.0"
-BUILD="16"
+VERSION="1.9.0"
+BUILD="17"
 
 echo "🚀 Building Keyholdr (MAS) in release mode..."
 swift build -c release -Xswiftc -DMAS_BUILD
@@ -36,6 +36,7 @@ chmod +x "$APP_DIR/Contents/MacOS/keyholdr-cli"
 
 echo "🎨 Copying app icon..."
 cp Sources/keyholdr/AppIcon.icns "$APP_DIR/Contents/Resources/AppIcon.icns"
+cp Sources/keyholdr/PrivacyInfo.xcprivacy "$APP_DIR/Contents/Resources/PrivacyInfo.xcprivacy"
 
 echo "🌐 Compiling translations..."
 # The String Catalog becomes <lang>.lproj/Localizable.strings(dict) in the
@@ -77,6 +78,8 @@ cat <<EOF > "$APP_DIR/Contents/Info.plist"
     <string>$VERSION</string>
     <key>CFBundleVersion</key>
     <string>$BUILD</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
     <key>LSApplicationCategoryType</key>
     <string>public.app-category.developer-tools</string>
     <key>LSMinimumSystemVersion</key>

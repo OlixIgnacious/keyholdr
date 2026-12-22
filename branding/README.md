@@ -1,13 +1,15 @@
 # Brand assets
 
-The app icon is the website's animated logo, frozen mid-sway: a grey balloon lifting a black
-house key on two dashed cords, on a paper-coloured macOS tile. `generate.py` builds every asset
-from one vector definition whose coordinates come straight from `key-balloon.gif`, so the icon
-and the site logo stay in step. It needs Python 3, Pillow and Google Chrome (to rasterise the
-SVG); `iconutil` (macOS) makes the `.icns`.
+The app icon is the website's logo, relit as **Midnight Snow**: a luminous balloon lifting a
+snow-white house key on two dashed cords, with a soft glow and a few glints, on a coal-black
+macOS tile. `generate.py` builds every asset from one vector definition whose coordinates
+come straight from `key-balloon.gif` (the site now serves the same drawing as `key-balloon.svg`),
+so the icon and the site logo stay in step. It needs Python 3, Pillow and Google Chrome (to
+rasterise the SVG); `iconutil` (macOS) makes the `.icns`.
 
 ```bash
 python3 branding/generate.py          # writes branding/export/
+python3 branding/generate.py paper    # the earlier look (grey balloon, black key, paper tile) → branding/export-paper/
 python3 branding/generate.py k        # alternate design (a key whose shaft is a K) → branding/export-k/
 ```
 
@@ -23,7 +25,7 @@ re-run it rather than hand-editing the exported files.
 
 ## App Store screenshots
 
-`appstore/slides.html` holds the five App Store slides; `appstore/render.sh` renders them with
+`appstore/slides.html` holds the six App Store slides (dark-first, Midnight Snow); `appstore/render.sh` renders them with
 headless Chrome (fonts load from Google Fonts, so it needs network access) at the 2880×1800 Mac
 App Store Connect size, then downsizes each with `sips`.
 
@@ -32,4 +34,4 @@ branding/appstore/render.sh    # writes Keyholdr-appstore-screenshots/<size>/key
 ```
 
 `Keyholdr-appstore-screenshots/` (2880×1800, 2560×1600, 1440×900, 1280×800) is the only tracked
-copy, ready to upload. The intermediate masters in `appstore/export/` are gitignored.
+copy, ready to upload. The listing text, review notes and featuring nomination are in `appstore/listing.md`. The intermediate masters in `appstore/export/` are gitignored.

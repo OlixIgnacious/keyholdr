@@ -2,6 +2,7 @@ import Foundation
 
 public struct StorageManager {
     static var directoryURL: URL {
+        if Demo.isActive { return Demo.directory }
         let paths = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
         let appSupportDir = paths[0]
         return appSupportDir.appendingPathComponent("com.olixstudios.Keyholdr", isDirectory: true)

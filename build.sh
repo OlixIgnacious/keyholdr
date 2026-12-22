@@ -19,6 +19,7 @@ chmod +x "$APP_DIR/Contents/MacOS/keyholdr-cli"
 
 echo "🎨 Copying app icon..."
 cp Sources/keyholdr/AppIcon.icns "$APP_DIR/Contents/Resources/AppIcon.icns"
+cp Sources/keyholdr/PrivacyInfo.xcprivacy "$APP_DIR/Contents/Resources/PrivacyInfo.xcprivacy"
 
 echo "🌐 Compiling translations..."
 # The String Catalog becomes <lang>.lproj/Localizable.strings(dict) in the
@@ -57,9 +58,9 @@ cat <<EOF > "$APP_DIR/Contents/Info.plist"
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.8.0</string>
+    <string>1.9.0</string>
     <key>CFBundleVersion</key>
-    <string>16</string>
+    <string>17</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>LSUIElement</key>

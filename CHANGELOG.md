@@ -5,6 +5,33 @@ All notable changes to Keyholdr are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-22
+
+### Added
+
+- **Midnight Snow**, a black-and-snow theme with a soft glow and a few drifting
+  glints, in light and dark. It is the new default look, in the app and as the
+  terminal's accent. A short burst of glints plays when you copy a key.
+- **A new app icon and logo**: a luminous balloon lifting a snow-white key. The
+  mark sways gently on the first-run and empty screens (it holds still with
+  Reduce Motion on).
+- **Try it with sample keys.** "Look around with sample keys" on the first
+  screen restarts Keyholdr in a demo with six sample keys and two notes. It uses
+  no real Keychain data and never asks for Touch ID; **Exit Demo** in the ⋯ menu
+  goes back. `--demo` starts it directly.
+- **VoiceOver actions** on every key: copy, reveal, edit and delete, which were
+  only reachable by hovering with a mouse. Icon-only buttons now have names.
+
+### Changed
+
+- **Holiday Theme is now "Themes".** Midnight Snow is listed first. Holiday
+  themes are opt-in: choose one, or **Follow the Calendar**. If you never chose a
+  setting you now get Midnight Snow, including in the terminal, where you used
+  to get the holiday colours in season.
+- Faint text is stronger (50% and 66% instead of 40% and 60%), and **Increase
+  Contrast** raises it and the hairlines further.
+- App Store screenshots and listing copy were redone for the Midnight Snow look.
+
 ## [1.8.0] - 2026-12-04
 
 ### Added
@@ -214,7 +241,8 @@ keys.
 - Touch ID / Windows Hello required to copy or reveal any key.
 - macOS: ⌘N to add a key, Escape to dismiss, instant search.
 
-[Unreleased]: https://github.com/OlixIgnacious/keyholdr/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/OlixIgnacious/keyholdr/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/OlixIgnacious/keyholdr/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.2...v1.8.0
 [1.7.2]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/OlixIgnacious/keyholdr/compare/v1.7.0...v1.7.1
